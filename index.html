@@ -1,1417 +1,1710 @@
-  <!DOCTYPE html>
-  <html lang="id" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arisan Keluarga Besar Kong Manjul</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-              serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
-            }
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arisan Keluarga Besar Kong Manjul</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
           }
         }
       }
-    </script>
-    <style>
-      @keyframes pulseSoft {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.012); }
-      }
-      .winner-highlight {
-        animation: pulseSoft 1.8s ease-in-out infinite;
-      }
-      .hero-scenic-bg {
-        background-color: #eef6fc;
-        background-image:
-          radial-gradient(ellipse 75% 48% at 52% 4%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.58) 46%, rgba(255, 255, 255, 0) 78%),
-          radial-gradient(circle at 88% 18%, rgba(125, 211, 252, 0.42) 0%, rgba(125, 211, 252, 0) 48%),
-          radial-gradient(ellipse 95% 55% at 62% 96%, rgba(134, 239, 172, 0.68) 0%, rgba(187, 247, 208, 0.35) 45%, rgba(240, 249, 255, 0) 78%),
-          linear-gradient(180deg, #f8fcff 0%, #e4f2fb 36%, #d9eff4 68%, #e4f5ea 100%);
-      }
-    </style>
-  </head>
-  <body class="bg-slate-200/70 text-slate-800 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+    }
+  </script>
+  <style>
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.012); }
+    }
+    .winner-highlight {
+      animation: pulseSoft 1.8s ease-in-out infinite;
+    }
+    .hero-scenic-bg {
+      background-color: #eef6fc;
+      background-image:
+        radial-gradient(ellipse 75% 48% at 52% 4%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.58) 46%, rgba(255, 255, 255, 0) 78%),
+        radial-gradient(circle at 88% 18%, rgba(125, 211, 252, 0.42) 0%, rgba(125, 211, 252, 0) 48%),
+        radial-gradient(ellipse 95% 55% at 62% 96%, rgba(134, 239, 172, 0.68) 0%, rgba(187, 247, 208, 0.35) 45%, rgba(240, 249, 255, 0) 78%),
+        linear-gradient(180deg, #f8fcff 0%, #e4f2fb 36%, #d9eff4 68%, #e4f5ea 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-200/70 text-slate-800 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
 
-    <!-- Top Navy Bar -->
-    <header id="top-status-banner" class="sticky top-0 z-40 bg-[#082447] text-white border-b border-[#113766] shadow-sm">
-      <div class="w-full px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button
-            onclick="switchTab('arisan')"
-            class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-white text-base transition cursor-pointer shrink-0"
-            title="Beranda"
+  <!-- Top Navy Bar -->
+  <header id="top-status-banner" class="sticky top-0 z-40 bg-[#082447] text-white border-b border-[#113766] shadow-sm">
+    <div class="w-full px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button
+          onclick="switchTab('arisan')"
+          class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-white text-base transition cursor-pointer shrink-0"
+          title="Beranda"
+        >
+          ☰
+        </button>
+        <span class="text-white/30 hidden sm:inline">|</span>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-bold text-xs sm:text-sm tracking-wide truncate">Keluarga Besar Kong Manjul</span>
+          <span
+            id="session-pill"
+            class="hidden md:inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase tracking-wide shrink-0"
           >
-            ☰
-          </button>
-          <span class="text-white/30 hidden sm:inline">|</span>
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="font-bold text-xs sm:text-sm tracking-wide truncate">Keluarga Besar Kong Manjul</span>
-            <span
-              id="session-pill"
-              class="hidden md:inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase tracking-wide shrink-0"
+            <span id="session-pill-text">PUBLIK</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="banner-mode-title" class="hidden xl:inline-block text-xs text-sky-100/90 font-medium mr-1">
+          Mode: PUBLIK — Pantau Data Real-time
+        </span>
+
+        <button
+          id="btn-login-modal"
+          onclick="toggleLoginModal()"
+          class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-lg text-xs font-extrabold shadow-2xs transition cursor-pointer whitespace-nowrap"
+        >
+          <span>🔐</span>
+          <span>Login Admin</span>
+        </button>
+
+        <button
+          id="btn-logout"
+          onclick="logoutAdmin()"
+          class="hidden inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap"
+        >
+          <span>🚪</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Nav -->
+    <div class="lg:hidden bg-[#0b2f5c] border-t border-white/10 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto">
+      <button onclick="switchTab('arisan')" id="mnav-arisan" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 whitespace-nowrap cursor-pointer">
+        🏠 Beranda
+      </button>
+      <button onclick="switchTab('anggota')" id="mnav-anggota" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 whitespace-nowrap cursor-pointer">
+        👥 Anggota
+      </button>
+      <button onclick="switchTab('riwayat')" id="mnav-riwayat" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 whitespace-nowrap cursor-pointer">
+        🕒 Riwayat
+      </button>
+      <button onclick="switchTab('kas')" id="mnav-kas" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 whitespace-nowrap cursor-pointer">
+        💰 Uang Kas
+      </button>
+      <button onclick="switchTab('konsumsi')" id="mnav-konsumsi" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 whitespace-nowrap cursor-pointer">
+        🍱 Konsumsi
+      </button>
+    </div>
+  </header>
+
+  <!-- Shell: Left Navy Sidebar + Main Content -->
+  <div class="w-full flex-1 flex">
+    <!-- Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 bg-gradient-to-b from-[#071f3d] via-[#09284f] to-[#061830] text-white select-none">
+      <div class="p-4 border-b border-white/10">
+        <div class="rounded-xl overflow-hidden border border-white/15 bg-[#0e3463] shadow-sm">
+          <div class="h-24 w-full relative flex items-end p-2.5 bg-gradient-to-tr from-[#061830]/90 via-sky-900/50 to-emerald-700/40">
+            <svg viewBox="0 0 240 90" class="w-full h-full object-cover opacity-90" preserveAspectRatio="xMidYMid slice">
+              <rect width="240" height="90" fill="#bae6fd" />
+              <polygon points="0,70 55,28 115,70" fill="#64748b" />
+              <polygon points="85,70 155,22 240,70" fill="#475569" />
+              <rect x="0" y="64" width="240" height="26" fill="#15803d" />
+              <rect x="135" y="46" width="52" height="24" rx="2" fill="#ffffff" stroke="#cbd5e1" />
+              <polygon points="130,46 161,34 192,46" fill="#1e3a8a" />
+              <rect x="143" y="52" width="10" height="10" fill="#38bdf8" />
+              <rect x="163" y="52" width="10" height="10" fill="#38bdf8" />
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#061830]/90 via-[#061830]/30 to-transparent flex flex-col justify-end p-2.5">
+              <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold leading-none">Keluarga Besar</p>
+              <p class="text-sm font-extrabold text-white tracking-tight mt-0.5 leading-tight">KONG MANJUL</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="p-3 space-y-1 flex-1">
+        <button
+          id="snav-arisan"
+          onclick="switchTab('arisan')"
+          class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-bold bg-amber-400 text-slate-950 shadow-2xs transition cursor-pointer text-left"
+        >
+          <span>🏠</span>
+          <span>Beranda</span>
+        </button>
+
+        <button
+          id="snav-anggota"
+          onclick="switchTab('anggota')"
+          class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-sky-100/90 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
+        >
+          <span>👥</span>
+          <span>Anggota</span>
+        </button>
+
+        <button
+          id="snav-riwayat"
+          onclick="switchTab('riwayat')"
+          class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-sky-100/90 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
+        >
+          <span>🕒</span>
+          <span>Riwayat Arisan</span>
+        </button>
+
+        <button
+          id="snav-kas"
+          onclick="switchTab('kas')"
+          class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-sky-100/90 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
+        >
+          <span>💰</span>
+          <span>Uang Kas</span>
+        </button>
+
+        <button
+          id="snav-konsumsi"
+          onclick="switchTab('konsumsi')"
+          class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-sky-100/90 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
+        >
+          <span>🍱</span>
+          <span>Konsumsi</span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-white/10">
+        <p class="font-serif italic text-amber-300 text-lg leading-snug">
+          Silaturahmi<br>
+          <span class="text-white/90 text-base">— Mempererat</span><br>
+          Kebersamaan
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="workspace-top" class="relative flex-1 min-w-0 hero-scenic-bg px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 scroll-mt-28 lg:scroll-mt-20 overflow-hidden">
+
+      <!-- Hero Banner Header + Admin Toolbar -->
+      <section class="relative z-10 rounded-2xl bg-white/88 backdrop-blur-xs border border-white shadow-sm p-4 sm:p-6 overflow-hidden">
+        <div class="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 id="page-main-title" class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#082447] tracking-tight leading-tight">
+                Arisan Keluarga Besar Kong Manjul
+              </h1>
+              <span
+                id="page-role-badge"
+                class="inline-flex items-center bg-amber-400 text-slate-950 px-3 py-0.5 rounded-md text-xs font-black uppercase tracking-wider shadow-2xs"
+              >
+                PUBLIK
+              </span>
+            </div>
+            <p id="page-main-subtitle" class="font-serif italic text-sm sm:text-base text-slate-600 mt-1">
+              “Bersama dalam kebersamaan, menuju keluarga yang lebih harmonis”
+            </p>
+          </div>
+
+          <div id="admin-toolbar" class="hidden flex-wrap items-center gap-2 shrink-0">
+            <button
+              onclick="tambahAnggotaPrompt()"
+              class="inline-flex items-center gap-1.5 bg-[#082447] hover:bg-[#0f3666] text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
             >
-              <span id="session-pill-text">PUBLIK</span>
+              <span>+</span>
+              <span>Tambah Anggota</span>
+            </button>
+
+            <button
+              id="btn-kocok-arisan"
+              onclick="kocokArisan()"
+              class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
+            >
+              <span id="icon-kocok-btn">🎲</span>
+              <span id="text-kocok-btn">Kocok Sekarang</span>
+            </button>
+
+            <button
+              onclick="bukaModalPutaran()"
+              class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
+            >
+              <span>↻</span>
+              <span>Putaran Baru</span>
+            </button>
+
+            <button
+              id="btn-reset-putaran"
+              onclick="resetSemuaPutaran()"
+              title="Hapus semua putaran & kembali ke awal"
+              class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
+            >
+              <span>🔄</span>
+              <span>Reset Putaran</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Top Metric Cards -->
+      <section class="relative z-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div onclick="switchTab('anggota')" class="bg-white/95 hover:bg-white rounded-2xl border border-white shadow-sm p-4 sm:p-5 flex items-center gap-3.5 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-sky-100 text-[#082447] flex items-center justify-center text-xl shrink-0">👥</div>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-500">Total Anggota</p>
+            <p id="stat-total-anggota" class="text-xl sm:text-2xl font-extrabold text-[#082447] tabular-nums leading-tight mt-0.5">0 Anggota</p>
+            <p id="stat-anggota-sub" class="text-[11px] font-semibold text-emerald-600 mt-0.5 tabular-nums truncate">↑ 0 lunas • 0 belum lunas</p>
+          </div>
+        </div>
+
+        <div onclick="switchTab('kas')" class="bg-white/95 hover:bg-white rounded-2xl border border-white shadow-sm p-4 sm:p-5 flex items-center gap-3.5 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">👛</div>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-500">Dana Terkumpul</p>
+            <p id="info-terkumpul" class="text-xl sm:text-2xl font-extrabold text-[#082447] tabular-nums leading-tight mt-0.5">Rp 0</p>
+            <p id="info-target" class="text-[11px] font-semibold text-emerald-600 mt-0.5 tabular-nums truncate">Target: Rp 0 (0%)</p>
+          </div>
+        </div>
+
+        <div class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-5 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl shrink-0">📅</div>
+          <div class="min-w-0">
+            <p id="info-putaran" class="text-lg sm:text-xl font-extrabold text-[#082447] leading-tight truncate">Memuat data...</p>
+            <p id="info-pemenang-ringkas" class="text-xs text-slate-500 mt-0.5 truncate">Pemenang terakhir: -</p>
+            <span class="inline-flex items-center gap-1.5 mt-1 text-xs font-bold text-emerald-600">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Aktif</span>
             </span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="banner-mode-title" class="hidden xl:inline-block text-xs text-sky-100/90 font-medium mr-1">
-            Mode: PUBLIK — Pantau Data Real-time
-          </span>
-
-          <button
-            id="btn-login-modal"
-            onclick="toggleLoginModal()"
-            class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-lg text-xs font-extrabold shadow-2xs transition cursor-pointer whitespace-nowrap"
-          >
-            <span>🔐</span>
-            <span>Login Admin</span>
-          </button>
-
-          <button
-            id="btn-logout"
-            onclick="logoutAdmin()"
-            class="hidden inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap"
-          >
-            <span>🚪</span>
-            <span>Logout</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Horizontal Nav -->
-      <div class="lg:hidden bg-[#0b2f5c] border-t border-white/10 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto">
-        <button onclick="switchTab('arisan')" id="mnav-arisan" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 whitespace-nowrap cursor-pointer">
-          🏠 Beranda
-        </button>
-        <button onclick="switchTab('anggota')" id="mnav-anggota" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-          👥 Anggota
-        </button>
-        <button onclick="switchTab('riwayat')" id="mnav-riwayat" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-          🕒 Riwayat
-        </button>
-        <button onclick="switchTab('kas')" id="mnav-kas" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-          💰 Uang Kas
-        </button>
-        <button onclick="switchTab('konsumsi')" id="mnav-konsumsi" class="mnav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 whitespace-nowrap cursor-pointer">
-          🍱 Konsumsi
-        </button>
-      </div>
-    </header>
-
-    <!-- Shell: Left Navy Sidebar + Main Content -->
-    <div class="w-full flex-1 flex">
-      <!-- Left Sidebar -->
-      <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 bg-gradient-to-b from-[#071f3d] via-[#09284f] to-[#061830] text-white select-none">
-        <div class="p-4 border-b border-white/10">
-          <div class="rounded-xl overflow-hidden border border-white/15 bg-[#0e3463] shadow-sm">
-            <div class="h-24 w-full relative flex items-end p-2.5 bg-gradient-to-tr from-[#061830]/90 via-sky-900/50 to-emerald-700/40">
-              <svg viewBox="0 0 240 90" class="w-full h-full object-cover opacity-90" preserveAspectRatio="xMidYMid slice">
-                <rect width="240" height="90" fill="#bae6fd" />
-                <polygon points="0,70 55,28 115,70" fill="#64748b" />
-                <polygon points="85,70 155,22 240,70" fill="#475569" />
-                <rect x="0" y="64" width="240" height="26" fill="#15803d" />
-                <rect x="135" y="46" width="52" height="24" rx="2" fill="#ffffff" stroke="#cbd5e1" />
-                <polygon points="130,46 161,34 192,46" fill="#1e3a8a" />
-                <rect x="143" y="52" width="10" height="10" fill="#38bdf8" />
-                <rect x="163" y="52" width="10" height="10" fill="#38bdf8" />
-              </svg>
-              <div class="absolute inset-0 bg-gradient-to-t from-[#061830]/90 via-[#061830]/30 to-transparent flex flex-col justify-end p-2.5">
-                <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold leading-none">Keluarga Besar</p>
-                <p class="text-sm font-extrabold text-white tracking-tight mt-0.5 leading-tight">KONG MANJUL</p>
-              </div>
-            </div>
+        <div class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-5 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">⏳</div>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-slate-500">Pengingat Acara</p>
+            <p class="text-sm sm:text-base font-extrabold text-[#082447] leading-snug mt-0.5">Jadwal Undian Arisan</p>
+            <p id="info-tanggal" class="inline-flex items-center gap-1 text-xs text-slate-500 mt-1 truncate">
+              <span>🗓️</span>
+              <span>Menyiapkan jadwal...</span>
+            </p>
           </div>
         </div>
+      </section>
 
-        <nav class="p-3 space-y-1 flex-1">
-          <button
-            id="snav-arisan"
-            onclick="switchTab('arisan')"
-            class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-bold bg-amber-400 text-slate-950 shadow-2xs transition cursor-pointer text-left"
-          >
-            <span>🏠</span>
-            <span>Beranda</span>
-          </button>
-
-          <button
-            id="snav-anggota"
-            onclick="switchTab('anggota')"
-            class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-sky-100/90 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
-          >
-            <span>👥</span>
-            <span>Anggota</span>
-          </button>
-
-          <button
-            id="snav-riwayat"
-            onclick="switchTab('riwayat')"
-            class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-sky-100/90 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
-          >
-            <span>🕒</span>
-            <span>Riwayat Arisan</span>
-          </button>
-
-          <button
-            id="snav-kas"
-            onclick="switchTab('kas')"
-            class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-sky-100/90 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
-          >
-            <span>💰</span>
-            <span>Uang Kas</span>
-          </button>
-
-          <button
-            id="snav-konsumsi"
-            onclick="switchTab('konsumsi')"
-            class="snav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-sky-100/90 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"
-          >
-            <span>🍱</span>
-            <span>Konsumsi</span>
-          </button>
-        </nav>
-
-        <div class="p-4 border-t border-white/10">
-          <p class="font-serif italic text-amber-300 text-lg leading-snug">
-            Silaturahmi<br>
-            <span class="text-white/90 text-base">— Mempererat</span><br>
-            Kebersamaan
+      <!-- Spin Wheel & Winner Stage -->
+      <div id="box-pemenang" class="relative z-10 hidden bg-white/95 rounded-2xl border border-white shadow-sm p-5 sm:p-6 scroll-mt-28 lg:scroll-mt-20">
+        <div class="flex flex-col items-center justify-center gap-4">
+          <p id="label-pemenang" class="text-xs uppercase tracking-wider font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full">
+            🏆 Pemenang Putaran Ini
           </p>
+          <div id="wheel-stage" class="relative flex items-center justify-center py-1">
+            <canvas id="wheel-canvas" width="320" height="320" class="w-60 h-60 sm:w-72 sm:h-72 rounded-full shadow-md border-4 border-slate-100"></canvas>
+            <div id="wheel-pointer" class="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 origin-right transition-transform duration-75 drop-shadow-md pointer-events-none">
+              <svg width="36" height="28" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 14L34 3V25L2 14Z" fill="#082447" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="text-center">
+            <p id="nama-pemenang" class="text-2xl sm:text-3xl font-extrabold text-[#082447] tracking-tight">-</p>
+            <p id="subtext-pemenang" class="text-xs font-medium text-emerald-700 mt-1 hidden">Roda sedang berputar mengundi kandidat...</p>
+          </div>
         </div>
-      </aside>
+      </div>
 
-      <!-- Main Content Area -->
-      <main id="workspace-top" class="relative flex-1 min-w-0 hero-scenic-bg px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 scroll-mt-28 lg:scroll-mt-20 overflow-hidden">
+      <!-- ==================== VIEW: ANGGOTA ==================== -->
+      <div id="view-anggota-section" class="relative z-10 space-y-5 scroll-mt-28 lg:scroll-mt-20">
+        <section class="bg-white/95 rounded-2xl border border-white shadow-sm overflow-hidden">
+          <div class="px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100">
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#082447]">
+              Daftar Anggota <span id="label-editable" class="text-slate-500 font-semibold text-sm sm:text-base">(Publik)</span>
+            </h2>
+            <span id="info-nominal-iuran" class="inline-flex items-center gap-1.5 bg-sky-50 text-[#082447] border border-sky-200 px-3 py-1 rounded-full text-xs font-bold tabular-nums">
+              Info Iuran: Rp 0 / orang
+            </span>
+          </div>
 
-        <!-- Hero Banner Header + Admin Toolbar -->
-        <section class="relative z-10 rounded-2xl bg-white/88 backdrop-blur-xs border border-white shadow-sm p-4 sm:p-6 overflow-hidden">
-          <div class="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 border-b border-slate-200/80 text-xs sm:text-[13px] font-bold text-slate-600">
+                  <th class="py-3 px-4 sm:px-6">Nama</th>
+                  <th class="py-3 px-3 sm:px-4">WhatsApp</th>
+                  <th class="py-3 px-3 sm:px-4 text-center">Status Pembayaran</th>
+                  <th class="py-3 px-4 sm:px-6 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-anggota" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: UANG KAS ==================== -->
+      <div id="view-kas-section" class="relative z-10 space-y-5 scroll-mt-28 lg:scroll-mt-20">
+        <section class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <div class="flex flex-wrap items-center gap-2.5">
-                <h1 id="page-main-title" class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#082447] tracking-tight leading-tight">
-                  Arisan Keluarga Besar Kong Manjul
-                </h1>
-                <span
-                  id="page-role-badge"
-                  class="inline-flex items-center bg-amber-400 text-slate-950 px-3 py-0.5 rounded-md text-xs font-black uppercase tracking-wider shadow-2xs"
-                >
-                  PUBLIK
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#082447]">Uang Kas Keluarga</h2>
+              <p class="text-xs text-slate-500">Rekap monitoring kas per nama &amp; bulan serta catatan transaksi kas.</p>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold tabular-nums">
+                  <span>💰 Total Saldo Kas:</span>
+                  <span id="kas-total-saldo">Rp 0</span>
+                </span>
+                <span id="kas-ringkasan-detail" class="text-[11px] font-semibold text-slate-500 tabular-nums">
+                  (Masuk: Rp 0 • Keluar: Rp 0)
                 </span>
               </div>
-              <p id="page-main-subtitle" class="font-serif italic text-sm sm:text-base text-slate-600 mt-1">
-                “Bersama dalam kebersamaan, menuju keluarga yang lebih harmonis”
-              </p>
             </div>
 
-            <div id="admin-toolbar" class="hidden flex-wrap items-center gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
               <button
-                onclick="tambahAnggotaPrompt()"
-                class="inline-flex items-center gap-1.5 bg-[#082447] hover:bg-[#0f3666] text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
+                id="btn-hapus-kas-terpilih"
+                onclick="hapusKasTerpilih()"
+                class="hidden inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer"
+                disabled
               >
-                <span>+</span>
-                <span>Tambah Anggota</span>
+                <span>🗑️</span>
+                <span id="label-hapus-kas-terpilih">Hapus Terpilih (0)</span>
               </button>
-
-              <button
-                id="btn-kocok-arisan"
-                onclick="kocokArisan()"
-                class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
-              >
-                <span id="icon-kocok-btn">🎲</span>
-                <span id="text-kocok-btn">Kocok Sekarang</span>
-              </button>
-
-              <button
-                onclick="bukaModalPutaran()"
-                class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer whitespace-nowrap"
-              >
-                <span>↻</span>
-                <span>Putaran Baru</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 4 Top Metric Cards -->
-        <section class="relative z-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-          <div onclick="switchTab('anggota')" class="bg-white/95 hover:bg-white rounded-2xl border border-white shadow-sm p-4 sm:p-5 flex items-center gap-3.5 transition cursor-pointer">
-            <div class="w-12 h-12 rounded-xl bg-sky-100 text-[#082447] flex items-center justify-center text-xl shrink-0">👥</div>
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-500">Total Anggota</p>
-              <p id="stat-total-anggota" class="text-xl sm:text-2xl font-extrabold text-[#082447] tabular-nums leading-tight mt-0.5">0 Anggota</p>
-              <p id="stat-anggota-sub" class="text-[11px] font-semibold text-emerald-600 mt-0.5 tabular-nums truncate">↑ 0 lunas • 0 belum lunas</p>
-            </div>
-          </div>
-
-          <div onclick="switchTab('kas')" class="bg-white/95 hover:bg-white rounded-2xl border border-white shadow-sm p-4 sm:p-5 flex items-center gap-3.5 transition cursor-pointer">
-            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">👛</div>
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-500">Dana Terkumpul</p>
-              <p id="info-terkumpul" class="text-xl sm:text-2xl font-extrabold text-[#082447] tabular-nums leading-tight mt-0.5">Rp 0</p>
-              <p id="info-target" class="text-[11px] font-semibold text-emerald-600 mt-0.5 tabular-nums truncate">Target: Rp 0 (0%)</p>
-            </div>
-          </div>
-
-          <div class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-5 flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl shrink-0">📅</div>
-            <div class="min-w-0">
-              <p id="info-putaran" class="text-lg sm:text-xl font-extrabold text-[#082447] leading-tight truncate">Memuat data...</p>
-              <p id="info-pemenang-ringkas" class="text-xs text-slate-500 mt-0.5 truncate">Pemenang terakhir: -</p>
-              <span class="inline-flex items-center gap-1.5 mt-1 text-xs font-bold text-emerald-600">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>Aktif</span>
-              </span>
-            </div>
-          </div>
-
-          <div class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-5 flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">⏳</div>
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-500">Pengingat Acara</p>
-              <p class="text-sm sm:text-base font-extrabold text-[#082447] leading-snug mt-0.5">Jadwal Undian Arisan</p>
-              <p id="info-tanggal" class="inline-flex items-center gap-1 text-xs text-slate-500 mt-1 truncate">
-                <span>🗓️</span>
-                <span>Menyiapkan jadwal...</span>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Spin Wheel & Winner Stage -->
-        <div id="box-pemenang" class="relative z-10 hidden bg-white/95 rounded-2xl border border-white shadow-sm p-5 sm:p-6 scroll-mt-28 lg:scroll-mt-20">
-          <div class="flex flex-col items-center justify-center gap-4">
-            <p id="label-pemenang" class="text-xs uppercase tracking-wider font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full">
-              🏆 Pemenang Putaran Ini
-            </p>
-            <div id="wheel-stage" class="relative flex items-center justify-center py-1">
-              <canvas id="wheel-canvas" width="320" height="320" class="w-60 h-60 sm:w-72 sm:h-72 rounded-full shadow-md border-4 border-slate-100"></canvas>
-              <div id="wheel-pointer" class="absolute -right-3 sm:-right-4 top-1/2 -translate-y-1/2 origin-right transition-transform duration-75 drop-shadow-md pointer-events-none">
-                <svg width="36" height="28" viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M2 14L34 3V25L2 14Z" fill="#082447" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-            <div class="text-center">
-              <p id="nama-pemenang" class="text-2xl sm:text-3xl font-extrabold text-[#082447] tracking-tight">-</p>
-              <p id="subtext-pemenang" class="text-xs font-medium text-emerald-700 mt-1 hidden">Roda sedang berputar mengundi kandidat...</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ==================== VIEW: ANGGOTA ==================== -->
-        <div id="view-anggota-section" class="relative z-10 space-y-5 scroll-mt-28 lg:scroll-mt-20">
-          <section class="bg-white/95 rounded-2xl border border-white shadow-sm overflow-hidden">
-            <div class="px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100">
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#082447]">
-                Daftar Anggota <span id="label-editable" class="text-slate-500 font-semibold text-sm sm:text-base">(Publik)</span>
-              </h2>
-              <span id="info-nominal-iuran" class="inline-flex items-center gap-1.5 bg-sky-50 text-[#082447] border border-sky-200 px-3 py-1 rounded-full text-xs font-bold tabular-nums">
-                Info Iuran: Rp 0 / orang
-              </span>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50/90 border-b border-slate-200/80 text-xs sm:text-[13px] font-bold text-slate-600">
-                    <th class="py-3 px-4 sm:px-6">Nama</th>
-                    <th class="py-3 px-3 sm:px-4">WhatsApp</th>
-                    <th class="py-3 px-3 sm:px-4 text-center">Status Pembayaran</th>
-                    <th class="py-3 px-4 sm:px-6 text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="tabel-anggota" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-              </table>
-            </div>
-          </section>
-        </div>
-
-        <!-- ==================== VIEW: UANG KAS ==================== -->
-        <div id="view-kas-section" class="relative z-10 space-y-5 scroll-mt-28 lg:scroll-mt-20">
-          <section class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-6 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-[#082447]">Uang Kas Keluarga</h2>
-                <p class="text-xs text-slate-500">Rekap monitoring kas per nama &amp; bulan serta catatan transaksi kas.</p>
-
-                <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold tabular-nums">
-                    <span>💰 Total Saldo Kas:</span>
-                    <span id="kas-total-saldo">Rp 0</span>
-                  </span>
-                  <span id="kas-ringkasan-detail" class="text-[11px] font-semibold text-slate-500 tabular-nums">
-                    (Masuk: Rp 0 • Keluar: Rp 0)
-                  </span>
-                </div>
-              </div>
 
               <button
                 id="btn-tambah-kas"
                 onclick="bukaModalKas()"
-                class="hidden inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer shrink-0"
+                class="hidden inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer"
               >
                 <span>+</span>
                 <span>Catat Transaksi Kas</span>
               </button>
             </div>
+          </div>
 
-            <!-- Tabel Monitoring Kas Bulanan (Nama x Bulan) -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
-              <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#082447]">Monitoring Kas Bulanan (Nama × Bulan)</h3>
-                  <p class="text-xs text-slate-500">Klik sel bulan (Mode Admin) untuk menandai kas masuk per bulan.</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <label for="kas-filter-tahun" class="text-xs font-bold text-slate-600">Tahun:</label>
-                  <select
-                    id="kas-filter-tahun"
-                    onchange="renderMonitoringKasBulanan()"
-                    class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800 bg-white cursor-pointer"
-                  >
-                    <option value="2026" selected>2026</option>
-                    <option value="2025">2025</option>
-                    <option value="2027">2027</option>
-                  </select>
-                </div>
+          <!-- Tabel Monitoring Kas Bulanan (Nama x Bulan) -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+            <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-[#082447]">Monitoring Kas Bulanan (Nama × Bulan)</h3>
+                <p id="kas-monitoring-hint" class="text-xs text-slate-500">Klik sel bulan (Mode Admin) untuk menandai kas masuk per bulan.</p>
               </div>
-
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr id="kas-monitoring-head" class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold"></tr>
-                  </thead>
-                  <tbody id="kas-monitoring-body" class="divide-y divide-slate-100"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Tabel Riwayat Transaksi Kas -->
-            <div class="overflow-x-auto rounded-xl border border-slate-200/70">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50/90 border-b border-slate-200/80 text-xs sm:text-[13px] font-bold text-slate-600">
-                    <th class="py-3 px-4 sm:px-6">Tanggal</th>
-                    <th class="py-3 px-3 sm:px-4">Keterangan</th>
-                    <th class="py-3 px-3 sm:px-4">Jenis</th>
-                    <th class="py-3 px-3 sm:px-4 text-right">Nominal</th>
-                    <th id="kas-aksi-header" class="hidden py-3 px-4 sm:px-6 text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="tabel-kas" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-              </table>
-            </div>
-          </section>
-        </div>
-
-        <!-- ==================== VIEW: KONSUMSI ==================== -->
-        <div id="view-konsumsi-section" class="relative z-10 space-y-5 scroll-mt-28 lg:scroll-mt-20">
-          <section class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#082447]">Catatan Konsumsi</h2>
-              <button
-                id="btn-tambah-konsumsi"
-                onclick="bukaModalKonsumsi()"
-                class="hidden inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer"
-              >
-                <span>+</span>
-                <span>Tambah Konsumsi</span>
-              </button>
-            </div>
-
-            <div class="overflow-x-auto rounded-xl border border-slate-200/70">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50/90 border-b border-slate-200/80 text-xs sm:text-[13px] font-bold text-slate-600">
-                    <th class="py-3 px-4 sm:px-6">Tanggal</th>
-                    <th class="py-3 px-3 sm:px-4">Item Konsumsi</th>
-                    <th class="py-3 px-3 sm:px-4">Jumlah</th>
-                    <th class="py-3 px-3 sm:px-4 text-right">Biaya</th>
-                    <th id="konsumsi-aksi-header" class="hidden py-3 px-4 sm:px-6 text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="tabel-konsumsi" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-              </table>
-            </div>
-          </section>
-        </div>
-
-        <!-- ==================== VIEW: RIWAYAT ==================== -->
-        <div id="view-riwayat-section" class="relative z-10 space-y-5 scroll-mt-28 lg:scroll-mt-20">
-          <section class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-6">
-            <h2 class="text-lg sm:text-xl font-extrabold text-[#082447] mb-3">Riwayat Putaran Arisan</h2>
-            <div id="list-riwayat" class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-600">
-              <p class="py-4 text-slate-400">Riwayat putaran akan tampil setelah data dimuat.</p>
-            </div>
-          </section>
-        </div>
-      </main>
-    </div>
-
-    <!-- Modal Login Admin -->
-    <div id="modal-login" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-extrabold text-[#082447]">Login Admin</h3>
-          <button onclick="toggleLoginModal()" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">✕</button>
-        </div>
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Username atau Email</label>
-            <input id="login-email" type="text" placeholder="rivan123 atau email@contoh.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Password</label>
-            <input id="login-password" type="password" placeholder="••••••••" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="toggleLoginModal()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
-          <button onclick="loginAdmin()" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#082447] text-white hover:bg-[#0f3666] cursor-pointer">Masuk</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Putaran Baru -->
-    <div id="modal-putaran" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-extrabold text-[#082447]">Buat Putaran Baru</h3>
-          <button onclick="document.getElementById('modal-putaran').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">✕</button>
-        </div>
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Putaran Ke-</label>
-            <input id="input-putaran-ke" type="number" min="1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal Kocok</label>
-            <input id="input-tanggal" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Nominal Iuran (Rp)</label>
-            <input id="input-nominal" type="number" min="1000" step="1000" value="50000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="document.getElementById('modal-putaran').classList.add('hidden')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
-          <button onclick="simpanPutaranBaru()" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">Simpan</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Kas -->
-    <div id="modal-kas" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-extrabold text-[#082447]">Catat Transaksi Kas</h3>
-          <button onclick="document.getElementById('modal-kas').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">✕</button>
-        </div>
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
-            <input id="kas-input-tanggal" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Jenis</label>
-            <select id="kas-input-jenis" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-              <option value="masuk">Masuk</option>
-              <option value="keluar">Keluar</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan</label>
-            <input id="kas-input-keterangan" type="text" placeholder="Contoh: Kas Nov 2026 - Budi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Nominal (Rp)</label>
-            <input id="kas-input-nominal" type="number" min="100" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="document.getElementById('modal-kas').classList.add('hidden')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
-          <button onclick="simpanTransaksiKas()" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">Simpan</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Konsumsi -->
-    <div id="modal-konsumsi" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-extrabold text-[#082447]">Tambah Konsumsi</h3>
-          <button onclick="document.getElementById('modal-konsumsi').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">✕</button>
-        </div>
-        <div class="space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
-            <input id="konsumsi-input-tanggal" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Item Konsumsi</label>
-            <input id="konsumsi-input-item" type="text" placeholder="Contoh: Snack & Air Mineral" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah</label>
-            <input id="konsumsi-input-jumlah" type="text" value="1 paket" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Biaya (Rp)</label>
-            <input id="konsumsi-input-biaya" type="number" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="document.getElementById('modal-konsumsi').classList.add('hidden')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
-          <button onclick="simpanKonsumsi()" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">Simpan</button>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      const SUPABASE_URL = window.SUPABASE_URL || 'https://lwiwgthcwvjecdbkxunk.supabase.co';
-      const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || 'sb_publishable_ymX02E9A5A44vALT2Hj5Zg_LeGkZmFT';
-      const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-      const ADMIN_USERNAME_ALIASES = {
-        'rivan123': 'rivanmaulana2625@gmail.com'
-      };
-
-      const BULAN_LIST = [
-        { key: '01', label: 'Jan', aliases: ['jan', 'januari'] },
-        { key: '02', label: 'Feb', aliases: ['feb', 'februari'] },
-        { key: '03', label: 'Mar', aliases: ['mar', 'maret'] },
-        { key: '04', label: 'Apr', aliases: ['apr', 'april'] },
-        { key: '05', label: 'Mei', aliases: ['mei', 'may'] },
-        { key: '06', label: 'Jun', aliases: ['jun', 'juni'] },
-        { key: '07', label: 'Jul', aliases: ['jul', 'juli'] },
-        { key: '08', label: 'Agu', aliases: ['agu', 'agt', 'agustus'] },
-        { key: '09', label: 'Sep', aliases: ['sep', 'sept', 'september'] },
-        { key: '10', label: 'Okt', aliases: ['okt', 'oct', 'oktober'] },
-        { key: '11', label: 'Nov', aliases: ['nov', 'nop', 'november'] },
-        { key: '12', label: 'Des', aliases: ['des', 'dec', 'desember'] }
-      ];
-
-      let currentUser = null;
-      let allMembers = [];
-      let allPeriods = [];
-      let activePeriod = null;
-      let currentPayments = [];
-      let pastWinnersIds = [];
-      let allCash = [];
-      let allConsumptions = [];
-      let currentWheelAngle = 0;
-      let isSpinning = false;
-
-      function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function normalizeText(str) {
-        return String(str ?? '')
-          .toLowerCase()
-          .replace(/[^a-z0-9\s]/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
-      }
-
-      function extractYearMonth(tglVal) {
-        if (!tglVal) return null;
-        const raw = String(tglVal).trim();
-
-        // Format ISO / YYYY-MM-DD / YYYY/MM/DD
-        const isoMatch = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-        if (isoMatch) {
-          return {
-            year: isoMatch[1],
-            month: isoMatch[2].padStart(2, '0')
-          };
-        }
-
-        // Format DD-MM-YYYY atau DD/MM/YYYY
-        const idMatch = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-        if (idMatch) {
-          return {
-            year: idMatch[3],
-            month: idMatch[2].padStart(2, '0')
-          };
-        }
-
-        const d = new Date(raw);
-        if (!Number.isNaN(d.getTime())) {
-          return {
-            year: String(d.getFullYear()),
-            month: String(d.getMonth() + 1).padStart(2, '0')
-          };
-        }
-
-        return null;
-      }
-
-      function formatRp(num) {
-        return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
-      }
-
-      function formatTanggalIndo(tglStr) {
-        if (!tglStr) return '-';
-        const d = new Date(tglStr);
-        if (Number.isNaN(d.getTime())) return String(tglStr);
-        return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-      }
-
-      function switchTab(tabName) {
-        const targetMap = {
-          arisan: 'workspace-top',
-          anggota: 'view-anggota-section',
-          kas: 'view-kas-section',
-          konsumsi: 'view-konsumsi-section',
-          riwayat: 'view-riwayat-section'
-        };
-        const el = document.getElementById(targetMap[tabName] || 'workspace-top');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      function updateUIAuth(user) {
-        currentUser = user || null;
-        const isAdmin = Boolean(currentUser);
-
-        document.getElementById('btn-login-modal')?.classList.toggle('hidden', isAdmin);
-        document.getElementById('btn-logout')?.classList.toggle('hidden', !isAdmin);
-        document.getElementById('admin-toolbar')?.classList.toggle('hidden', !isAdmin);
-        document.getElementById('btn-tambah-kas')?.classList.toggle('hidden', !isAdmin);
-        document.getElementById('btn-tambah-konsumsi')?.classList.toggle('hidden', !isAdmin);
-        document.getElementById('kas-aksi-header')?.classList.toggle('hidden', !isAdmin);
-        document.getElementById('konsumsi-aksi-header')?.classList.toggle('hidden', !isAdmin);
-
-        const roleText = isAdmin ? 'ADMIN' : 'PUBLIK';
-        document.getElementById('page-role-badge').innerText = roleText;
-        document.getElementById('session-pill-text').innerText = roleText;
-        document.getElementById('label-editable').innerText = `(${isAdmin ? 'Admin' : 'Publik'})`;
-        document.getElementById('banner-mode-title').innerText = isAdmin
-          ? 'Mode: ADMIN — Kelola Data & Putaran'
-          : 'Mode: PUBLIK — Pantau Data Real-time';
-
-        renderTabelAnggota();
-        renderTabelKas();
-        renderTabelKonsumsi();
-      }
-
-      function renderTabelAnggota() {
-        const tbody = document.getElementById('tabel-anggota');
-        if (!allMembers || allMembers.length === 0) {
-          tbody.innerHTML = `
-            <tr>
-              <td colspan="4" class="py-8 px-4 text-center text-slate-400">
-                Belum ada anggota terdaftar. Klik <strong>+ Tambah Anggota</strong> untuk mulai mengisi peserta.
-              </td>
-            </tr>
-          `;
-          return;
-        }
-
-        tbody.innerHTML = allMembers.map(member => {
-          const pay = currentPayments.find(p => p.member_id === member.id);
-          const isLunas = pay ? Boolean(pay.status_bayar) : false;
-          const sudahMenang = pastWinnersIds.includes(member.id);
-
-          const badgeMenang = sudahMenang
-            ? `<span class="ml-1.5 inline-flex items-center bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-full text-[10px] font-semibold">👑 Pernah Menang</span>`
-            : '';
-
-          let statusCell = '<span class="text-xs text-slate-400">Menunggu putaran</span>';
-          if (activePeriod) {
-            if (currentUser) {
-              statusCell = isLunas
-                ? `<button onclick="toggleBayar('${member.id}', true)" class="inline-flex items-center gap-1 bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-2xs transition cursor-pointer whitespace-nowrap">Lunas ✓</button>`
-                : `<button onclick="toggleBayar('${member.id}', false)" class="inline-flex items-center gap-1 bg-white hover:bg-amber-50 text-amber-600 border border-amber-400 px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer whitespace-nowrap">Belum Lunas</button>`;
-            } else {
-              statusCell = isLunas
-                ? `<span class="inline-flex items-center gap-1 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap">Lunas ✓</span>`
-                : `<span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-300 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap">Belum Lunas</span>`;
-            }
-          }
-
-          let aksiCell = '<span class="text-xs text-slate-400">-</span>';
-          if (currentUser) {
-            const items = [];
-            if (activePeriod && !isLunas && member.no_hp) {
-              const pesanWA = encodeURIComponent(
-                `Halo ${member.nama}, sekadar mengingatkan iuran arisan keluarga putaran ke-${activePeriod.putaran_ke} sebesar ${formatRp(activePeriod.nominal_iuran)} ya. Terima kasih!`
-              );
-              items.push(`
-                <a
-                  href="https://wa.me/${escapeHtml(member.no_hp)}?text=${pesanWA}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-xs font-bold transition"
+              <div class="flex items-center gap-2">
+                <label for="kas-filter-tahun" class="text-xs font-bold text-slate-600">Tahun:</label>
+                <select
+                  id="kas-filter-tahun"
+                  onchange="renderMonitoringKasBulanan()"
+                  class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800 bg-white cursor-pointer"
                 >
-                  WA
-                </a>
-              `);
-            }
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2027">2027</option>
+                </select>
+              </div>
+            </div>
 
-            items.push(`
-              <button
-                onclick="hapusAnggota('${member.id}', '${escapeHtml(member.nama).replace(/'/g, "\\'")}')"
-                title="Hapus anggota"
-                class="inline-flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
-              >
-                🗑️
-              </button>
-            `);
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr id="kas-monitoring-head" class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold"></tr>
+                </thead>
+                <tbody id="kas-monitoring-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
 
-            aksiCell = `<div class="inline-flex items-center justify-end gap-1.5">${items.join('')}</div>`;
-          }
+          <!-- Tabel Riwayat Transaksi Kas -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200/70">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 border-b border-slate-200/80 text-xs sm:text-[13px] font-bold text-slate-600">
+                  <th id="kas-select-header" class="hidden py-3 px-3 sm:px-4 w-20 whitespace-nowrap">
+                    <label class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-rose-700 cursor-pointer select-none">
+                      <input
+                        id="kas-select-all"
+                        type="checkbox"
+                        onchange="toggleSelectAllKas(this.checked)"
+                        class="w-3.5 h-3.5 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer"
+                      >
+                      <span>ALL</span>
+                    </label>
+                  </th>
+                  <th class="py-3 px-4 sm:px-6">Tanggal</th>
+                  <th class="py-3 px-3 sm:px-4">Keterangan</th>
+                  <th class="py-3 px-3 sm:px-4">Jenis</th>
+                  <th class="py-3 px-3 sm:px-4 text-right">Nominal</th>
+                  <th id="kas-aksi-header" class="hidden py-3 px-4 sm:px-6 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-kas" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
 
-          return `
-            <tr class="hover:bg-slate-50/90 transition">
-              <td class="py-3.5 px-4 sm:px-6 font-bold text-slate-900">
-                <div class="inline-flex items-center gap-2 flex-wrap">
-                  <span>${escapeHtml(member.nama)}</span>
-                  ${badgeMenang}
-                </div>
-              </td>
-              <td class="py-3.5 px-3 sm:px-4 text-slate-600 whitespace-nowrap tabular-nums">${escapeHtml(member.no_hp || '-')}</td>
-              <td class="py-3.5 px-3 sm:px-4 text-center">${statusCell}</td>
-              <td class="py-3.5 px-4 sm:px-6 text-right">${aksiCell}</td>
-            </tr>
-          `;
-        }).join('');
+      <!-- ==================== VIEW: KONSUMSI ==================== -->
+      <div id="view-konsumsi-section" class="relative z-10 space-y-5 scroll-mt-28 lg:scroll-mt-20">
+        <section class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#082447]">Catatan Konsumsi</h2>
+            <button
+              id="btn-tambah-konsumsi"
+              onclick="bukaModalKonsumsi()"
+              class="hidden inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer"
+            >
+              <span>+</span>
+              <span>Tambah Konsumsi</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200/70">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 border-b border-slate-200/80 text-xs sm:text-[13px] font-bold text-slate-600">
+                  <th class="py-3 px-4 sm:px-6">Tanggal</th>
+                  <th class="py-3 px-3 sm:px-4">Item Konsumsi</th>
+                  <th class="py-3 px-3 sm:px-4">Jumlah</th>
+                  <th class="py-3 px-3 sm:px-4 text-right">Biaya</th>
+                  <th id="konsumsi-aksi-header" class="hidden py-3 px-4 sm:px-6 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-konsumsi" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: RIWAYAT ==================== -->
+      <div id="view-riwayat-section" class="relative z-10 space-y-5 scroll-mt-28 lg:scroll-mt-20">
+        <section class="bg-white/95 rounded-2xl border border-white shadow-sm p-4 sm:p-6">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#082447] mb-3">Riwayat Putaran Arisan</h2>
+          <div id="list-riwayat" class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-600">
+            <p class="py-4 text-slate-400">Riwayat putaran akan tampil setelah data dimuat.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Login Admin -->
+  <div id="modal-login" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-[#082447]">Login Admin</h3>
+        <button onclick="toggleLoginModal()" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Username atau Email</label>
+          <input id="login-email" type="text" placeholder="rivan123 atau email@contoh.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Password</label>
+          <input id="login-password" type="password" placeholder="••••••••" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="toggleLoginModal()" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+        <button onclick="loginAdmin()" class="px-4 py-2 rounded-lg text-xs font-bold bg-[#082447] text-white hover:bg-[#0f3666] cursor-pointer">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Putaran Baru -->
+  <div id="modal-putaran" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-[#082447]">Buat Putaran Baru</h3>
+        <button onclick="document.getElementById('modal-putaran').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Putaran Ke-</label>
+          <input id="input-putaran-ke" type="number" min="1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal Kocok</label>
+          <input id="input-tanggal" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Nominal Iuran (Rp)</label>
+          <input id="input-nominal" type="number" min="1000" step="1000" value="50000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('modal-putaran').classList.add('hidden')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+        <button onclick="simpanPutaranBaru()" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kas -->
+  <div id="modal-kas" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-[#082447]">Catat Transaksi Kas</h3>
+        <button onclick="document.getElementById('modal-kas').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+          <input id="kas-input-tanggal" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Jenis</label>
+          <select id="kas-input-jenis" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <option value="masuk">Masuk</option>
+            <option value="keluar">Keluar</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan</label>
+          <input id="kas-input-keterangan" type="text" placeholder="Contoh: Kas Nov 2026 - Budi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Nominal (Rp)</label>
+          <input id="kas-input-nominal" type="number" min="100" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('modal-kas').classList.add('hidden')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+        <button onclick="simpanTransaksiKas()" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konsumsi -->
+  <div id="modal-konsumsi" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-[#082447]">Tambah Konsumsi</h3>
+        <button onclick="document.getElementById('modal-konsumsi').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+          <input id="konsumsi-input-tanggal" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Item Konsumsi</label>
+          <input id="konsumsi-input-item" type="text" placeholder="Contoh: Snack & Air Mineral" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah</label>
+          <input id="konsumsi-input-jumlah" type="text" value="1 paket" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Biaya (Rp)</label>
+          <input id="konsumsi-input-biaya" type="number" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="document.getElementById('modal-konsumsi').classList.add('hidden')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+        <button onclick="simpanKonsumsi()" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = window.SUPABASE_URL || 'https://lwiwgthcwvjecdbkxunk.supabase.co';
+    const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || 'sb_publishable_ymX02E9A5A44vALT2Hj5Zg_LeGkZmFT';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const ADMIN_USERNAME_ALIASES = {
+      'rivan123': 'rivanmaulana2625@gmail.com'
+    };
+
+    const BULAN_LIST = [
+      { key: '01', label: 'Jan', aliases: ['jan', 'januari'] },
+      { key: '02', label: 'Feb', aliases: ['feb', 'februari'] },
+      { key: '03', label: 'Mar', aliases: ['mar', 'maret'] },
+      { key: '04', label: 'Apr', aliases: ['apr', 'april'] },
+      { key: '05', label: 'Mei', aliases: ['mei', 'may'] },
+      { key: '06', label: 'Jun', aliases: ['jun', 'juni'] },
+      { key: '07', label: 'Jul', aliases: ['jul', 'juli'] },
+      { key: '08', label: 'Agu', aliases: ['agu', 'agt', 'agustus'] },
+      { key: '09', label: 'Sep', aliases: ['sep', 'sept', 'september'] },
+      { key: '10', label: 'Okt', aliases: ['okt', 'oct', 'oktober'] },
+      { key: '11', label: 'Nov', aliases: ['nov', 'nop', 'november'] },
+      { key: '12', label: 'Des', aliases: ['des', 'dec', 'desember'] }
+    ];
+
+    let currentUser = null;
+    let allMembers = [];
+    let allPeriods = [];
+    let activePeriod = null;
+    let currentPayments = [];
+    let pastWinnersIds = [];
+    let allCash = [];
+    let allConsumptions = [];
+    let selectedCashIds = new Set();
+    let currentWheelAngle = 0;
+    let isSpinning = false;
+    let isBulkKasUpdating = false;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function normalizeText(str) {
+      return String(str ?? '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function extractYearMonth(tglVal) {
+      if (!tglVal) return null;
+      const raw = String(tglVal).trim();
+
+      const isoMatch = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (isoMatch) {
+        return {
+          year: isoMatch[1],
+          month: isoMatch[2].padStart(2, '0')
+        };
       }
 
-      function renderTotalSaldoKas() {
-        const saldoEl = document.getElementById('kas-total-saldo');
-        const detailEl = document.getElementById('kas-ringkasan-detail');
-        if (!saldoEl) return;
-
-        const listKas = Array.isArray(allCash) ? allCash : [];
-        const totalMasuk = listKas
-          .filter(row => String(row.jenis || '').toLowerCase() === 'masuk')
-          .reduce((acc, row) => acc + Number(row.nominal || 0), 0);
-
-        const totalKeluar = listKas
-          .filter(row => String(row.jenis || '').toLowerCase() === 'keluar')
-          .reduce((acc, row) => acc + Number(row.nominal || 0), 0);
-
-        const saldoBersih = totalMasuk - totalKeluar;
-        saldoEl.innerText = formatRp(saldoBersih);
-
-        if (detailEl) {
-          detailEl.innerText = `(Masuk: ${formatRp(totalMasuk)} • Keluar: ${formatRp(totalKeluar)})`;
-        }
+      const idMatch = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (idMatch) {
+        return {
+          year: idMatch[3],
+          month: idMatch[2].padStart(2, '0')
+        };
       }
 
-      function sudahBayarKasBulan(namaAnggota, tahun, bulanKey) {
-        if (!Array.isArray(allCash) || allCash.length === 0) return false;
-        const bulanObj = BULAN_LIST.find(b => b.key === bulanKey);
-        const bulanAliases = bulanObj ? bulanObj.aliases : [bulanKey];
-        const namaNorm = normalizeText(namaAnggota);
-        if (!namaNorm) return false;
-
-        return allCash.some(row => {
-          if (String(row.jenis || '').toLowerCase() !== 'masuk') return false;
-          const ketNorm = normalizeText(row.keterangan);
-          if (!ketNorm.includes(namaNorm)) return false;
-
-          const ym = extractYearMonth(row.tanggal);
-          if (ym && ym.year === String(tahun) && ym.month === String(bulanKey)) {
-            return true;
-          }
-
-          const ketWords = ketNorm.split(' ');
-          const cocokBulan = bulanAliases.some(alias => ketWords.includes(alias));
-          const cocokTahun = ketWords.includes(String(tahun));
-          return cocokBulan && cocokTahun;
-        });
+      const d = new Date(raw);
+      if (!Number.isNaN(d.getTime())) {
+        return {
+          year: String(d.getFullYear()),
+          month: String(d.getMonth() + 1).padStart(2, '0')
+        };
       }
 
-      async function toggleKasBulanAdmin(member, tahun, bulanKey, bulanLabel, sudahLunas) {
-        if (!currentUser) return;
-        if (sudahLunas) {
-          alert(`${member.nama} sudah tercatat bayar kas di bulan ${bulanLabel} ${tahun}. Jika ingin menghapus transaksi, hapus lewat tabel riwayat kas di bawah.`);
-          return;
-        }
+      return null;
+    }
 
-        const defaultNominal = activePeriod && activePeriod.nominal_iuran ? activePeriod.nominal_iuran : 50000;
-        const nominalInput = prompt(
-          `Catat kas masuk untuk ${member.nama} (${bulanLabel} ${tahun}). Masukkan nominal (Rp):`,
-          String(defaultNominal)
-        );
-        if (nominalInput === null) return;
+    function formatRp(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
 
-        const nominal = parseInt(nominalInput.replace(/\D/g, ''), 10);
-        if (!nominal || nominal <= 0) return alert('Nominal harus lebih dari 0!');
+    function formatTanggalIndo(tglStr) {
+      if (!tglStr) return '-';
+      const d = new Date(tglStr);
+      if (Number.isNaN(d.getTime())) return String(tglStr);
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
 
-        const tanggal = `${tahun}-${bulanKey}-01`;
-        const keterangan = `Kas ${bulanLabel} ${tahun} - ${member.nama}`;
+    function switchTab(tabName) {
+      const targetMap = {
+        arisan: 'workspace-top',
+        anggota: 'view-anggota-section',
+        kas: 'view-kas-section',
+        konsumsi: 'view-konsumsi-section',
+        riwayat: 'view-riwayat-section'
+      };
+      const el = document.getElementById(targetMap[tabName] || 'workspace-top');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
-        const { error } = await db.from('cash_transactions').insert([{
-          tanggal,
-          jenis: 'masuk',
-          keterangan,
-          nominal
-        }]);
+    function syncSelectedKasUI() {
+      const isAdmin = Boolean(currentUser);
+      const btnHapus = document.getElementById('btn-hapus-kas-terpilih');
+      const labelHapus = document.getElementById('label-hapus-kas-terpilih');
+      const selectAllEl = document.getElementById('kas-select-all');
 
-        if (error) return alert('Gagal menyimpan kas bulanan: ' + error.message);
-
-        await loadKasDanKonsumsi();
+      const validIds = new Set((allCash || []).map(c => String(c.id)));
+      for (const id of Array.from(selectedCashIds)) {
+        if (!validIds.has(id)) selectedCashIds.delete(id);
       }
 
-      function renderMonitoringKasBulanan() {
-        const theadRow = document.getElementById('kas-monitoring-head');
-        const tbody = document.getElementById('kas-monitoring-body');
-        const tahunSelect = document.getElementById('kas-filter-tahun');
-        if (!theadRow || !tbody) return;
+      const count = selectedCashIds.size;
+      if (btnHapus) {
+        btnHapus.classList.toggle('hidden', !isAdmin);
+        btnHapus.disabled = !isAdmin || count === 0;
+      }
+      if (labelHapus) {
+        labelHapus.innerText = `Hapus Terpilih (${count})`;
+      }
+      if (selectAllEl) {
+        selectAllEl.checked = validIds.size > 0 && count === validIds.size;
+      }
+    }
 
-        const tahun = tahunSelect ? tahunSelect.value : '2026';
-        const isAdmin = Boolean(currentUser);
+    function toggleSelectKas(kasId, checked) {
+      const key = String(kasId);
+      if (checked) {
+        selectedCashIds.add(key);
+      } else {
+        selectedCashIds.delete(key);
+      }
+      syncSelectedKasUI();
+    }
 
-        theadRow.innerHTML = `
-          <th class="py-2.5 px-4 sticky left-0 bg-slate-50 z-10 border-r border-slate-200/70 whitespace-nowrap">Nama Anggota</th>
-          ${BULAN_LIST.map(b => `<th class="py-2.5 px-2.5 text-center whitespace-nowrap">${b.label}</th>`).join('')}
+    function toggleSelectAllKas(checked) {
+      if (!currentUser) return;
+      selectedCashIds.clear();
+      if (checked && Array.isArray(allCash)) {
+        allCash.forEach(row => selectedCashIds.add(String(row.id)));
+      }
+      renderTabelKas();
+    }
+
+    async function hapusKasTerpilih() {
+      if (!currentUser || selectedCashIds.size === 0) return;
+      const idsToDelete = Array.from(selectedCashIds);
+      const yakin = confirm(`Yakin ingin menghapus ${idsToDelete.length} transaksi riwayat kas terpilih?`);
+      if (!yakin) return;
+
+      const { error } = await db.from('cash_transactions').delete().in('id', idsToDelete);
+      if (error) return alert('Gagal menghapus transaksi kas terpilih: ' + error.message);
+
+      selectedCashIds.clear();
+      await loadKasDanKonsumsi();
+    }
+
+    function updateUIAuth(user) {
+      currentUser = user || null;
+      const isAdmin = Boolean(currentUser);
+
+      if (!isAdmin) {
+        selectedCashIds.clear();
+      }
+
+      document.getElementById('btn-login-modal')?.classList.toggle('hidden', isAdmin);
+      document.getElementById('btn-logout')?.classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-toolbar')?.classList.toggle('hidden', !isAdmin);
+      document.getElementById('btn-tambah-kas')?.classList.toggle('hidden', !isAdmin);
+      document.getElementById('btn-tambah-konsumsi')?.classList.toggle('hidden', !isAdmin);
+      document.getElementById('kas-select-header')?.classList.toggle('hidden', !isAdmin);
+      document.getElementById('kas-aksi-header')?.classList.toggle('hidden', !isAdmin);
+      document.getElementById('konsumsi-aksi-header')?.classList.toggle('hidden', !isAdmin);
+
+      const roleText = isAdmin ? 'ADMIN' : 'PUBLIK';
+      document.getElementById('page-role-badge').innerText = roleText;
+      document.getElementById('session-pill-text').innerText = roleText;
+      document.getElementById('label-editable').innerText = `(${isAdmin ? 'Admin' : 'Publik'})`;
+      document.getElementById('banner-mode-title').innerText = isAdmin
+        ? 'Mode: ADMIN — Kelola Data & Putaran'
+        : 'Mode: PUBLIK — Pantau Data Real-time';
+
+      const hintEl = document.getElementById('kas-monitoring-hint');
+      if (hintEl) {
+        hintEl.innerText = isAdmin
+          ? 'Centang kotak ALL di header bulan untuk lunas sekaligus semua anggota, atau klik per sel/baris.'
+          : 'Pantau status bayar kas per anggota tiap bulan.';
+      }
+
+      syncSelectedKasUI();
+      renderTabelAnggota();
+      renderTabelKas();
+      renderTabelKonsumsi();
+    }
+
+    function renderTabelAnggota() {
+      const tbody = document.getElementById('tabel-anggota');
+      if (!allMembers || allMembers.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-8 px-4 text-center text-slate-400">
+              Belum ada anggota terdaftar. Klik <strong>+ Tambah Anggota</strong> untuk mulai mengisi peserta.
+            </td>
+          </tr>
         `;
+        return;
+      }
 
-        if (!Array.isArray(allMembers) || allMembers.length === 0) {
-          tbody.innerHTML = `
-            <tr>
-              <td colspan="${BULAN_LIST.length + 1}" class="py-6 px-4 text-center text-slate-400">
-                Belum ada anggota terdaftar untuk dimonitoring.
-              </td>
-            </tr>
-          `;
-          return;
+      tbody.innerHTML = allMembers.map(member => {
+        const pay = currentPayments.find(p => p.member_id === member.id);
+        const isLunas = pay ? Boolean(pay.status_bayar) : false;
+        const sudahMenang = pastWinnersIds.includes(member.id);
+
+        const badgeMenang = sudahMenang
+          ? `<span class="ml-1.5 inline-flex items-center bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-full text-[10px] font-semibold">👑 Pernah Menang</span>`
+          : '';
+
+        let statusCell = '<span class="text-xs text-slate-400">Menunggu putaran</span>';
+        if (activePeriod) {
+          if (currentUser) {
+            statusCell = isLunas
+              ? `<button onclick="toggleBayar('${member.id}', true)" class="inline-flex items-center gap-1 bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-2xs transition cursor-pointer whitespace-nowrap">Lunas ✓</button>`
+              : `<button onclick="toggleBayar('${member.id}', false)" class="inline-flex items-center gap-1 bg-white hover:bg-amber-50 text-amber-600 border border-amber-400 px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer whitespace-nowrap">Belum Lunas</button>`;
+          } else {
+            statusCell = isLunas
+              ? `<span class="inline-flex items-center gap-1 bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap">Lunas ✓</span>`
+              : `<span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-300 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap">Belum Lunas</span>`;
+          }
         }
 
-        tbody.innerHTML = allMembers.map(member => {
-          const selBulan = BULAN_LIST.map(b => {
-            const lunas = sudahBayarKasBulan(member.nama, tahun, b.key);
-            const safeName = escapeHtml(member.nama).replace(/'/g, "\\'");
+        let aksiCell = '<span class="text-xs text-slate-400">-</span>';
+        if (currentUser) {
+          const items = [];
+          if (activePeriod && !isLunas && member.no_hp) {
+            const pesanWA = encodeURIComponent(
+              `Halo ${member.nama}, sekadar mengingatkan iuran arisan keluarga putaran ke-${activePeriod.putaran_ke} sebesar ${formatRp(activePeriod.nominal_iuran)} ya. Terima kasih!`
+            );
+            items.push(`
+              <a
+                href="https://wa.me/${escapeHtml(member.no_hp)}?text=${pesanWA}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-xs font-bold transition"
+              >
+                WA
+              </a>
+            `);
+          }
 
-            if (lunas) {
-              return `
-                <td class="py-2 px-2 text-center">
-                  <button
-                    type="button"
-                    onclick="toggleKasBulanAdmin({ id: '${member.id}', nama: '${safeName}' }, '${tahun}', '${b.key}', '${b.label}', true)"
-                    class="inline-flex items-center justify-center bg-emerald-500 text-white px-2 py-1 rounded-md text-[11px] font-bold whitespace-nowrap ${isAdmin ? 'cursor-pointer hover:bg-emerald-600' : 'cursor-default'}"
-                    title="Sudah bayar ${b.label} ${tahun}"
-                  >
-                    Lunas
-                  </button>
-                </td>
-              `;
-            }
+          items.push(`
+            <button
+              onclick="hapusAnggota('${member.id}', '${escapeHtml(member.nama).replace(/'/g, "\\'")}')"
+              title="Hapus anggota"
+              class="inline-flex items-center justify-center p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+            >
+              🗑️
+            </button>
+          `);
 
+          aksiCell = `<div class="inline-flex items-center justify-end gap-1.5">${items.join('')}</div>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3.5 px-4 sm:px-6 font-bold text-slate-900">
+              <div class="inline-flex items-center gap-2 flex-wrap">
+                <span>${escapeHtml(member.nama)}</span>
+                ${badgeMenang}
+              </div>
+            </td>
+            <td class="py-3.5 px-3 sm:px-4 text-slate-600 whitespace-nowrap tabular-nums">${escapeHtml(member.no_hp || '-')}</td>
+            <td class="py-3.5 px-3 sm:px-4 text-center">${statusCell}</td>
+            <td class="py-3.5 px-4 sm:px-6 text-right">${aksiCell}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderTotalSaldoKas() {
+      const saldoEl = document.getElementById('kas-total-saldo');
+      const detailEl = document.getElementById('kas-ringkasan-detail');
+      if (!saldoEl) return;
+
+      const listKas = Array.isArray(allCash) ? allCash : [];
+      const totalMasuk = listKas
+        .filter(row => String(row.jenis || '').toLowerCase() === 'masuk')
+        .reduce((acc, row) => acc + Number(row.nominal || 0), 0);
+
+      const totalKeluar = listKas
+        .filter(row => String(row.jenis || '').toLowerCase() === 'keluar')
+        .reduce((acc, row) => acc + Number(row.nominal || 0), 0);
+
+      const saldoBersih = totalMasuk - totalKeluar;
+      saldoEl.innerText = formatRp(saldoBersih);
+
+      if (detailEl) {
+        detailEl.innerText = `(Masuk: ${formatRp(totalMasuk)} • Keluar: ${formatRp(totalKeluar)})`;
+      }
+    }
+
+    function sudahBayarKasBulan(namaAnggota, tahun, bulanKey) {
+      if (!Array.isArray(allCash) || allCash.length === 0) return false;
+      const bulanObj = BULAN_LIST.find(b => b.key === bulanKey);
+      const bulanAliases = bulanObj ? bulanObj.aliases : [bulanKey];
+      const namaNorm = normalizeText(namaAnggota);
+      if (!namaNorm) return false;
+
+      return allCash.some(row => {
+        if (String(row.jenis || '').toLowerCase() !== 'masuk') return false;
+        const ketNorm = normalizeText(row.keterangan);
+        if (!ketNorm.includes(namaNorm)) return false;
+
+        const ym = extractYearMonth(row.tanggal);
+        if (ym && ym.year === String(tahun) && ym.month === String(bulanKey)) {
+          return true;
+        }
+
+        const ketWords = ketNorm.split(' ');
+        const cocokBulan = bulanAliases.some(alias => ketWords.includes(alias));
+        const cocokTahun = ketWords.includes(String(tahun));
+        return cocokBulan && cocokTahun;
+      });
+    }
+
+    async function toggleKasBulanAdmin(member, tahun, bulanKey, bulanLabel, sudahLunas) {
+      if (!currentUser || isBulkKasUpdating) return;
+      if (sudahLunas) {
+        alert(`${member.nama} sudah tercatat bayar kas di bulan ${bulanLabel} ${tahun}. Jika ingin menghapus transaksi, hapus lewat tabel riwayat kas di bawah.`);
+        return;
+      }
+
+      const defaultNominal = activePeriod && activePeriod.nominal_iuran ? activePeriod.nominal_iuran : 50000;
+      const nominalInput = prompt(
+        `Catat kas masuk untuk ${member.nama} (${bulanLabel} ${tahun}). Masukkan nominal (Rp):`,
+        String(defaultNominal)
+      );
+      if (nominalInput === null) return;
+
+      const nominal = parseInt(nominalInput.replace(/\D/g, ''), 10);
+      if (!nominal || nominal <= 0) return alert('Nominal harus lebih dari 0!');
+
+      const tanggal = `${tahun}-${bulanKey}-01`;
+      const keterangan = `Kas ${bulanLabel} ${tahun} - ${member.nama}`;
+
+      const { error } = await db.from('cash_transactions').insert([{
+        tanggal,
+        jenis: 'masuk',
+        keterangan,
+        nominal
+      }]);
+
+      if (error) return alert('Gagal menyimpan kas bulanan: ' + error.message);
+
+      await loadKasDanKonsumsi();
+    }
+
+    async function handleChecklistBulanAll(bulanKey, bulanLabel, checked) {
+      if (!currentUser || isBulkKasUpdating) return;
+      const tahunSelect = document.getElementById('kas-filter-tahun');
+      const tahun = tahunSelect ? tahunSelect.value : '2026';
+
+      if (!checked) {
+        renderMonitoringKasBulanan();
+        alert(`Untuk membatalkan status Lunas bulan ${bulanLabel} ${tahun}, hapus transaksi terkait pada tabel riwayat transaksi kas di bawah.`);
+        return;
+      }
+
+      if (!Array.isArray(allMembers) || allMembers.length === 0) {
+        renderMonitoringKasBulanan();
+        return alert('Belum ada anggota terdaftar.');
+      }
+
+      const belumBayarList = allMembers.filter(m => !sudahBayarKasBulan(m.nama, tahun, bulanKey));
+      if (belumBayarList.length === 0) {
+        renderMonitoringKasBulanan();
+        return alert(`Semua anggota sudah Lunas untuk bulan ${bulanLabel} ${tahun}.`);
+      }
+
+      const defaultNominal = activePeriod && activePeriod.nominal_iuran ? activePeriod.nominal_iuran : 50000;
+      const nominalInput = prompt(
+        `Tandai ALL (${belumBayarList.length} anggota) Lunas untuk ${bulanLabel} ${tahun}.\nMasukkan nominal per orang (Rp):`,
+        String(defaultNominal)
+      );
+      if (nominalInput === null) {
+        renderMonitoringKasBulanan();
+        return;
+      }
+
+      const nominal = parseInt(nominalInput.replace(/\D/g, ''), 10);
+      if (!nominal || nominal <= 0) {
+        renderMonitoringKasBulanan();
+        return alert('Nominal harus lebih dari 0!');
+      }
+
+      const tanggal = `${tahun}-${bulanKey}-01`;
+      const rowsToInsert = belumBayarList.map(m => ({
+        tanggal,
+        jenis: 'masuk',
+        keterangan: `Kas ${bulanLabel} ${tahun} - ${m.nama}`,
+        nominal
+      }));
+
+      isBulkKasUpdating = true;
+      const { error } = await db.from('cash_transactions').insert(rowsToInsert);
+      isBulkKasUpdating = false;
+
+      if (error) {
+        renderMonitoringKasBulanan();
+        return alert('Gagal menyimpan kas massal: ' + error.message);
+      }
+
+      await loadKasDanKonsumsi();
+    }
+
+    async function handleChecklistBarisAll(memberId, memberNama, checked) {
+      if (!currentUser || isBulkKasUpdating) return;
+      const tahunSelect = document.getElementById('kas-filter-tahun');
+      const tahun = tahunSelect ? tahunSelect.value : '2026';
+
+      if (!checked) {
+        renderMonitoringKasBulanan();
+        alert(`Untuk membatalkan Lunas milik ${memberNama} di tahun ${tahun}, hapus transaksi terkait pada tabel riwayat kas di bawah.`);
+        return;
+      }
+
+      const bulanBelum = BULAN_LIST.filter(b => !sudahBayarKasBulan(memberNama, tahun, b.key));
+      if (bulanBelum.length === 0) {
+        renderMonitoringKasBulanan();
+        return alert(`${memberNama} sudah Lunas semua bulan di tahun ${tahun}.`);
+      }
+
+      const defaultNominal = activePeriod && activePeriod.nominal_iuran ? activePeriod.nominal_iuran : 50000;
+      const nominalInput = prompt(
+        `Tandai ALL (${bulanBelum.length} bulan tersisa) Lunas untuk ${memberNama} tahun ${tahun}.\nMasukkan nominal per bulan (Rp):`,
+        String(defaultNominal)
+      );
+      if (nominalInput === null) {
+        renderMonitoringKasBulanan();
+        return;
+      }
+
+      const nominal = parseInt(nominalInput.replace(/\D/g, ''), 10);
+      if (!nominal || nominal <= 0) {
+        renderMonitoringKasBulanan();
+        return alert('Nominal harus lebih dari 0!');
+      }
+
+      const rowsToInsert = bulanBelum.map(b => ({
+        tanggal: `${tahun}-${b.key}-01`,
+        jenis: 'masuk',
+        keterangan: `Kas ${b.label} ${tahun} - ${memberNama}`,
+        nominal
+      }));
+
+      isBulkKasUpdating = true;
+      const { error } = await db.from('cash_transactions').insert(rowsToInsert);
+      isBulkKasUpdating = false;
+
+      if (error) {
+        renderMonitoringKasBulanan();
+        return alert('Gagal menyimpan kas anggota: ' + error.message);
+      }
+
+      await loadKasDanKonsumsi();
+    }
+
+    function renderMonitoringKasBulanan() {
+      const theadRow = document.getElementById('kas-monitoring-head');
+      const tbody = document.getElementById('kas-monitoring-body');
+      const tahunSelect = document.getElementById('kas-filter-tahun');
+      if (!theadRow || !tbody) return;
+
+      const tahun = tahunSelect ? tahunSelect.value : '2026';
+      const isAdmin = Boolean(currentUser);
+      const hasMembers = Array.isArray(allMembers) && allMembers.length > 0;
+
+      const headerBulanHtml = BULAN_LIST.map(b => {
+        const semuaLunasBulanIni = hasMembers && allMembers.every(m => sudahBayarKasBulan(m.nama, tahun, b.key));
+        const checklistAllHtml = isAdmin
+          ? `<label class="mt-1 inline-flex items-center justify-center gap-1 text-[10px] font-bold text-emerald-700 cursor-pointer select-none" title="Centang untuk Lunas semua anggota di bulan ${b.label} ${tahun}">
+               <input
+                 type="checkbox"
+                 ${semuaLunasBulanIni ? 'checked' : ''}
+                 onchange="handleChecklistBulanAll('${b.key}', '${b.label}', this.checked)"
+                 class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+               >
+               <span>ALL</span>
+             </label>`
+          : '';
+
+        return `
+          <th class="py-2.5 px-2.5 text-center whitespace-nowrap align-top">
+            <div>${b.label}</div>
+            ${checklistAllHtml}
+          </th>
+        `;
+      }).join('');
+
+      theadRow.innerHTML = `
+        <th class="py-2.5 px-4 sticky left-0 bg-slate-50 z-10 border-r border-slate-200/70 whitespace-nowrap align-middle">Nama Anggota</th>
+        ${headerBulanHtml}
+      `;
+
+      if (!hasMembers) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${BULAN_LIST.length + 1}" class="py-6 px-4 text-center text-slate-400">
+              Belum ada anggota terdaftar untuk dimonitoring.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = allMembers.map(member => {
+        const semuaLunasTahunIni = BULAN_LIST.every(b => sudahBayarKasBulan(member.nama, tahun, b.key));
+        const safeName = escapeHtml(member.nama).replace(/'/g, "\\'");
+
+        const selBulan = BULAN_LIST.map(b => {
+          const lunas = sudahBayarKasBulan(member.nama, tahun, b.key);
+
+          if (lunas) {
             return `
               <td class="py-2 px-2 text-center">
                 <button
                   type="button"
-                  ${isAdmin ? `onclick="toggleKasBulanAdmin({ id: '${member.id}', nama: '${safeName}' }, '${tahun}', '${b.key}', '${b.label}', false)"` : 'disabled'}
-                  class="inline-flex items-center justify-center bg-rose-50 text-rose-600 border border-rose-200 px-2 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap ${isAdmin ? 'hover:bg-rose-100 cursor-pointer' : 'opacity-80 cursor-default'}"
-                  title="${isAdmin ? `Klik untuk catat bayar ${b.label} ${tahun}` : `Belum bayar ${b.label} ${tahun}`}"
+                  onclick="toggleKasBulanAdmin({ id: '${member.id}', nama: '${safeName}' }, '${tahun}', '${b.key}', '${b.label}', true)"
+                  class="inline-flex items-center justify-center bg-emerald-500 text-white px-2 py-1 rounded-md text-[11px] font-bold whitespace-nowrap ${isAdmin ? 'cursor-pointer hover:bg-emerald-600' : 'cursor-default'}"
+                  title="Sudah bayar ${b.label} ${tahun}"
                 >
-                  Belum
+                  Lunas
                 </button>
               </td>
             `;
-          }).join('');
+          }
 
           return `
-            <tr class="hover:bg-slate-50/80">
-              <td class="py-2.5 px-4 font-bold text-slate-800 sticky left-0 bg-white z-10 border-r border-slate-200/70 whitespace-nowrap">
-                ${escapeHtml(member.nama)}
-              </td>
-              ${selBulan}
-            </tr>
+            <td class="py-2 px-2 text-center">
+              <button
+                type="button"
+                ${isAdmin ? `onclick="toggleKasBulanAdmin({ id: '${member.id}', nama: '${safeName}' }, '${tahun}', '${b.key}', '${b.label}', false)"` : 'disabled'}
+                class="inline-flex items-center justify-center bg-rose-50 text-rose-600 border border-rose-200 px-2 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap ${isAdmin ? 'hover:bg-rose-100 cursor-pointer' : 'opacity-80 cursor-default'}"
+                title="${isAdmin ? `Klik untuk catat bayar ${b.label} ${tahun}` : `Belum bayar ${b.label} ${tahun}`}"
+              >
+                Belum
+              </button>
+            </td>
           `;
         }).join('');
-      }
 
-      function renderTabelKas() {
-        renderTotalSaldoKas();
-        renderMonitoringKasBulanan();
+        const rowChecklistHtml = isAdmin
+          ? `<input
+               type="checkbox"
+               ${semuaLunasTahunIni ? 'checked' : ''}
+               onchange="handleChecklistBarisAll('${member.id}', '${safeName}', this.checked)"
+               title="Centang ALL untuk Lunas semua bulan ${tahun} milik ${safeName}"
+               class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0"
+             >`
+          : '';
 
-        const tbody = document.getElementById('tabel-kas');
-        const isAdmin = Boolean(currentUser);
-        const colSpan = isAdmin ? 5 : 4;
-
-        if (!allCash || allCash.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-8 px-4 text-center text-slate-400">Belum ada transaksi uang kas tercatat.</td></tr>`;
-          return;
-        }
-
-        tbody.innerHTML = allCash.map(row => {
-          const isMasuk = String(row.jenis || '').toLowerCase() === 'masuk';
-          const badgeJenis = isMasuk
-            ? `<span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">↑ Masuk</span>`
-            : `<span class="inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200/80 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">↓ Keluar</span>`;
-
-          const aksiCell = isAdmin
-            ? `<td class="py-3 px-4 sm:px-6 text-right">
-                <button onclick="hapusTransaksiKas('${row.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">🗑️</button>
-              </td>`
-            : '';
-
-          return `
-            <tr class="hover:bg-slate-50/90 transition">
-              <td class="py-3 px-4 sm:px-6 text-slate-500 whitespace-nowrap tabular-nums">${escapeHtml(formatTanggalIndo(row.tanggal))}</td>
-              <td class="py-3 px-3 sm:px-4 font-semibold text-slate-900">${escapeHtml(row.keterangan)}</td>
-              <td class="py-3 px-3 sm:px-4 whitespace-nowrap">${badgeJenis}</td>
-              <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap tabular-nums font-bold ${isMasuk ? 'text-emerald-700' : 'text-rose-600'}">${isMasuk ? '+' : '-'}${formatRp(row.nominal)}</td>
-              ${aksiCell}
-            </tr>
-          `;
-        }).join('');
-      }
-
-      function renderTabelKonsumsi() {
-        const tbody = document.getElementById('tabel-konsumsi');
-        const isAdmin = Boolean(currentUser);
-        const colSpan = isAdmin ? 5 : 4;
-
-        if (!allConsumptions || allConsumptions.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-8 px-4 text-center text-slate-400">Belum ada data konsumsi tercatat.</td></tr>`;
-          return;
-        }
-
-        tbody.innerHTML = allConsumptions.map(item => {
-          const aksiCell = isAdmin
-            ? `<td class="py-3 px-4 sm:px-6 text-right">
-                <button onclick="hapusKonsumsi('${item.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">🗑️</button>
-              </td>`
-            : '';
-
-          return `
-            <tr class="hover:bg-slate-50/90 transition">
-              <td class="py-3 px-4 sm:px-6 text-slate-500 whitespace-nowrap tabular-nums">${escapeHtml(formatTanggalIndo(item.tanggal))}</td>
-              <td class="py-3 px-3 sm:px-4 font-semibold text-slate-900">${escapeHtml(item.item_konsumsi)}</td>
-              <td class="py-3 px-3 sm:px-4 text-slate-600 whitespace-nowrap">${escapeHtml(item.jumlah || '-')}</td>
-              <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap tabular-nums font-bold text-slate-900">${formatRp(item.biaya)}</td>
-              ${aksiCell}
-            </tr>
-          `;
-        }).join('');
-      }
-
-      function renderRingkasan() {
-        const totalAnggota = allMembers.length;
-        const lunasCount = currentPayments.filter(p => p.status_bayar).length;
-        const belumCount = Math.max(totalAnggota - lunasCount, 0);
-        const nominalIuran = activePeriod ? Number(activePeriod.nominal_iuran || 0) : 0;
-        const terkumpul = lunasCount * nominalIuran;
-        const target = totalAnggota * nominalIuran;
-        const persen = target > 0 ? Math.round((terkumpul / target) * 100) : 0;
-
-        document.getElementById('stat-total-anggota').innerText = `${totalAnggota} Anggota`;
-        document.getElementById('stat-anggota-sub').innerText = `↑ ${lunasCount} lunas • ${belumCount} belum lunas`;
-        document.getElementById('info-terkumpul').innerText = formatRp(terkumpul);
-        document.getElementById('info-target').innerText = `Target: ${formatRp(target)} (${persen}%)`;
-        document.getElementById('info-nominal-iuran').innerText = `Info Iuran: ${formatRp(nominalIuran)} / orang`;
-
-        if (activePeriod) {
-          document.getElementById('info-putaran').innerText = `Putaran Ke-${activePeriod.putaran_ke}`;
-          document.getElementById('info-tanggal').innerHTML = `<span>🗓️</span><span>${escapeHtml(formatTanggalIndo(activePeriod.tanggal_kocok))}</span>`;
-        } else {
-          document.getElementById('info-putaran').innerText = 'Belum ada putaran';
-          document.getElementById('info-tanggal').innerHTML = `<span>🗓️</span><span>Menunggu putaran baru</span>`;
-        }
-
-        const lastWinnerPeriod = allPeriods.find(p => p.pemenang_id);
-        const lastWinner = lastWinnerPeriod ? allMembers.find(m => m.id === lastWinnerPeriod.pemenang_id) : null;
-        document.getElementById('info-pemenang-ringkas').innerText = `Pemenang terakhir: ${lastWinner ? lastWinner.nama : '-'}`;
-
-        const riwayatEl = document.getElementById('list-riwayat');
-        const selesaiPeriods = allPeriods.filter(p => p.pemenang_id);
-        if (selesaiPeriods.length === 0) {
-          riwayatEl.innerHTML = `<p class="py-4 text-slate-400">Belum ada pemenang tercatat.</p>`;
-        } else {
-          riwayatEl.innerHTML = selesaiPeriods.map(p => {
-            const w = allMembers.find(m => m.id === p.pemenang_id);
-            return `
-              <div class="py-3 flex items-center justify-between gap-2">
-                <div>
-                  <p class="font-bold text-slate-900">Putaran Ke-${p.putaran_ke}</p>
-                  <p class="text-xs text-slate-500">${escapeHtml(formatTanggalIndo(p.tanggal_kocok))}</p>
-                </div>
-                <span class="font-extrabold text-emerald-700">${escapeHtml(w ? w.nama : '-')}</span>
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-2.5 px-4 font-bold text-slate-800 sticky left-0 bg-white z-10 border-r border-slate-200/70 whitespace-nowrap">
+              <div class="inline-flex items-center gap-2">
+                ${rowChecklistHtml}
+                <span>${escapeHtml(member.nama)}</span>
               </div>
-            `;
-          }).join('');
-        }
+            </td>
+            ${selBulan}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderTabelKas() {
+      renderTotalSaldoKas();
+      renderMonitoringKasBulanan();
+      syncSelectedKasUI();
+
+      const tbody = document.getElementById('tabel-kas');
+      const isAdmin = Boolean(currentUser);
+      const colSpan = isAdmin ? 6 : 4;
+
+      if (!allCash || allCash.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-8 px-4 text-center text-slate-400">Belum ada transaksi uang kas tercatat.</td></tr>`;
+        return;
       }
 
-      async function loadKasDanKonsumsi() {
-        const [cashRes, consRes] = await Promise.all([
-          db.from('cash_transactions').select('*').order('tanggal', { ascending: false }),
-          db.from('consumptions').select('*').order('tanggal', { ascending: false })
-        ]);
-        allCash = cashRes.data || [];
-        allConsumptions = consRes.data || [];
-        renderTabelKas();
-        renderTabelKonsumsi();
+      tbody.innerHTML = allCash.map(row => {
+        const isMasuk = String(row.jenis || '').toLowerCase() === 'masuk';
+        const rowIdStr = String(row.id);
+        const isSelected = selectedCashIds.has(rowIdStr);
+
+        const selectCell = isAdmin
+          ? `<td class="py-3 px-3 sm:px-4 whitespace-nowrap">
+               <input
+                 type="checkbox"
+                 ${isSelected ? 'checked' : ''}
+                 onchange="toggleSelectKas('${escapeHtml(rowIdStr).replace(/'/g, "\\'")}', this.checked)"
+                 class="w-3.5 h-3.5 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer"
+               >
+             </td>`
+          : '';
+
+        const badgeJenis = isMasuk
+          ? `<span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">↑ Masuk</span>`
+          : `<span class="inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200/80 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap">↓ Keluar</span>`;
+
+        const aksiCell = isAdmin
+          ? `<td class="py-3 px-4 sm:px-6 text-right">
+               <button onclick="hapusTransaksiKas('${row.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">🗑️</button>
+             </td>`
+          : '';
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition ${isSelected && isAdmin ? 'bg-rose-50/40' : ''}">
+            ${selectCell}
+            <td class="py-3 px-4 sm:px-6 text-slate-500 whitespace-nowrap tabular-nums">${escapeHtml(formatTanggalIndo(row.tanggal))}</td>
+            <td class="py-3 px-3 sm:px-4 font-semibold text-slate-900">${escapeHtml(row.keterangan)}</td>
+            <td class="py-3 px-3 sm:px-4 whitespace-nowrap">${badgeJenis}</td>
+            <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap tabular-nums font-bold ${isMasuk ? 'text-emerald-700' : 'text-rose-600'}">${isMasuk ? '+' : '-'}${formatRp(row.nominal)}</td>
+            ${aksiCell}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderTabelKonsumsi() {
+      const tbody = document.getElementById('tabel-konsumsi');
+      const isAdmin = Boolean(currentUser);
+      const colSpan = isAdmin ? 5 : 4;
+
+      if (!allConsumptions || allConsumptions.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" class="py-8 px-4 text-center text-slate-400">Belum ada data konsumsi tercatat.</td></tr>`;
+        return;
       }
 
-      async function loadData() {
-        const [membersRes, periodsRes] = await Promise.all([
-          db.from('members').select('*').order('nama', { ascending: true }),
-          db.from('periods').select('*').order('putaran_ke', { ascending: false })
-        ]);
+      tbody.innerHTML = allConsumptions.map(item => {
+        const aksiCell = isAdmin
+          ? `<td class="py-3 px-4 sm:px-6 text-right">
+               <button onclick="hapusKonsumsi('${item.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">🗑️</button>
+             </td>`
+          : '';
 
-        allMembers = membersRes.data || [];
-        allPeriods = periodsRes.data || [];
-        activePeriod = allPeriods[0] || null;
-        pastWinnersIds = allPeriods.map(p => p.pemenang_id).filter(Boolean);
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3 px-4 sm:px-6 text-slate-500 whitespace-nowrap tabular-nums">${escapeHtml(formatTanggalIndo(item.tanggal))}</td>
+            <td class="py-3 px-3 sm:px-4 font-semibold text-slate-900">${escapeHtml(item.item_konsumsi)}</td>
+            <td class="py-3 px-3 sm:px-4 text-slate-600 whitespace-nowrap">${escapeHtml(item.jumlah || '-')}</td>
+            <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap tabular-nums font-bold text-slate-900">${formatRp(item.biaya)}</td>
+            ${aksiCell}
+          </tr>
+        `;
+      }).join('');
+    }
 
-        if (activePeriod) {
-          const payRes = await db.from('payments').select('*').eq('period_id', activePeriod.id);
-          currentPayments = payRes.data || [];
-        } else {
-          currentPayments = [];
-        }
+    function renderRingkasan() {
+      const totalAnggota = allMembers.length;
+      const lunasCount = currentPayments.filter(p => p.status_bayar).length;
+      const belumCount = Math.max(totalAnggota - lunasCount, 0);
+      const nominalIuran = activePeriod ? Number(activePeriod.nominal_iuran || 0) : 0;
+      const terkumpul = lunasCount * nominalIuran;
+      const target = totalAnggota * nominalIuran;
+      const persen = target > 0 ? Math.round((terkumpul / target) * 100) : 0;
 
-        renderRingkasan();
-        renderTabelAnggota();
-        await loadKasDanKonsumsi();
+      document.getElementById('stat-total-anggota').innerText = `${totalAnggota} Anggota`;
+      document.getElementById('stat-anggota-sub').innerText = `↑ ${lunasCount} lunas • ${belumCount} belum lunas`;
+      document.getElementById('info-terkumpul').innerText = formatRp(terkumpul);
+      document.getElementById('info-target').innerText = `Target: ${formatRp(target)} (${persen}%)`;
+      document.getElementById('info-nominal-iuran').innerText = `Info Iuran: ${formatRp(nominalIuran)} / orang`;
+
+      if (activePeriod) {
+        document.getElementById('info-putaran').innerText = `Putaran Ke-${activePeriod.putaran_ke}`;
+        document.getElementById('info-tanggal').innerHTML = `<span>🗓️</span><span>${escapeHtml(formatTanggalIndo(activePeriod.tanggal_kocok))}</span>`;
+      } else {
+        document.getElementById('info-putaran').innerText = 'Belum ada putaran';
+        document.getElementById('info-tanggal').innerHTML = `<span>🗓️</span><span>Menunggu putaran baru</span>`;
       }
 
-      function toggleLoginModal() {
-        const modal = document.getElementById('modal-login');
-        modal.classList.toggle('hidden');
-        if (!modal.classList.contains('hidden')) {
-          setTimeout(() => document.getElementById('login-email')?.focus(), 50);
-        }
+      const lastWinnerPeriod = allPeriods.find(p => p.pemenang_id);
+      const lastWinner = lastWinnerPeriod ? allMembers.find(m => m.id === lastWinnerPeriod.pemenang_id) : null;
+      document.getElementById('info-pemenang-ringkas').innerText = `Pemenang terakhir: ${lastWinner ? lastWinner.nama : '-'}`;
+
+      const riwayatEl = document.getElementById('list-riwayat');
+      const selesaiPeriods = allPeriods.filter(p => p.pemenang_id);
+      if (selesaiPeriods.length === 0) {
+        riwayatEl.innerHTML = `<p class="py-4 text-slate-400">Belum ada pemenang tercatat.</p>`;
+      } else {
+        riwayatEl.innerHTML = selesaiPeriods.map(p => {
+          const w = allMembers.find(m => m.id === p.pemenang_id);
+          return `
+            <div class="py-3 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-slate-900">Putaran Ke-${p.putaran_ke}</p>
+                <p class="text-xs text-slate-500">${escapeHtml(formatTanggalIndo(p.tanggal_kocok))}</p>
+              </div>
+              <span class="font-extrabold text-emerald-700">${escapeHtml(w ? w.nama : '-')}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    async function loadKasDanKonsumsi() {
+      const [cashRes, consRes] = await Promise.all([
+        db.from('cash_transactions').select('*').order('tanggal', { ascending: false }),
+        db.from('consumptions').select('*').order('tanggal', { ascending: false })
+      ]);
+      allCash = cashRes.data || [];
+      allConsumptions = consRes.data || [];
+      renderTabelKas();
+      renderTabelKonsumsi();
+    }
+
+    async function loadData() {
+      const [membersRes, periodsRes] = await Promise.all([
+        db.from('members').select('*').order('nama', { ascending: true }),
+        db.from('periods').select('*').order('putaran_ke', { ascending: false })
+      ]);
+
+      allMembers = membersRes.data || [];
+      allPeriods = periodsRes.data || [];
+      activePeriod = allPeriods[0] || null;
+      pastWinnersIds = allPeriods.map(p => p.pemenang_id).filter(Boolean);
+
+      if (activePeriod) {
+        const payRes = await db.from('payments').select('*').eq('period_id', activePeriod.id);
+        currentPayments = payRes.data || [];
+      } else {
+        currentPayments = [];
       }
 
-      function resolveAdminLoginEmail(rawInput) {
-        const cleaned = String(rawInput || '').trim().toLowerCase();
-        if (!cleaned) return '';
-        if (ADMIN_USERNAME_ALIASES[cleaned]) return ADMIN_USERNAME_ALIASES[cleaned];
-        return cleaned;
+      renderRingkasan();
+      renderTabelAnggota();
+      await loadKasDanKonsumsi();
+    }
+
+    function toggleLoginModal() {
+      const modal = document.getElementById('modal-login');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        setTimeout(() => document.getElementById('login-email')?.focus(), 50);
+      }
+    }
+
+    function resolveAdminLoginEmail(rawInput) {
+      const cleaned = String(rawInput || '').trim().toLowerCase();
+      if (!cleaned) return '';
+      if (ADMIN_USERNAME_ALIASES[cleaned]) return ADMIN_USERNAME_ALIASES[cleaned];
+      return cleaned;
+    }
+
+    async function loginAdmin() {
+      const rawUser = document.getElementById('login-email').value;
+      const email = resolveAdminLoginEmail(rawUser);
+      const password = document.getElementById('login-password').value;
+
+      if (!email) return alert('Masukkan username atau email admin terlebih dahulu!');
+      if (!password) return alert('Masukkan password terlebih dahulu!');
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return alert('Login gagal: ' + error.message);
+      toggleLoginModal();
+      updateUIAuth(data.user);
+    }
+
+    async function logoutAdmin() {
+      await db.auth.signOut();
+      updateUIAuth(null);
+    }
+
+    async function tambahAnggotaPrompt() {
+      const namaInput = prompt('Masukkan Nama Anggota Keluarga:');
+      if (!namaInput || !namaInput.trim()) return;
+      const nama = namaInput.trim();
+      const hpInput = prompt('Masukkan No WA (awal 62, contoh: 628123456789) - Opsional:');
+      const no_hp = hpInput ? hpInput.replace(/\D/g, '') : null;
+
+      const { error } = await db.from('members').insert([{ nama, no_hp: no_hp || null }]);
+      if (error) return alert('Gagal menambah anggota: ' + error.message);
+      await loadData();
+    }
+
+    async function hapusAnggota(memberId, nama) {
+      if (!confirm(`Yakin ingin menghapus anggota "${nama}"?`)) return;
+      const { error } = await db.from('members').delete().eq('id', memberId);
+      if (error) return alert('Gagal menghapus anggota: ' + error.message);
+      await loadData();
+    }
+
+    function bukaModalPutaran() {
+      const nextKe = activePeriod ? activePeriod.putaran_ke + 1 : 1;
+      document.getElementById('input-putaran-ke').value = nextKe;
+      if (!document.getElementById('input-tanggal').value) {
+        document.getElementById('input-tanggal').value = new Date().toISOString().split('T')[0];
+      }
+      document.getElementById('modal-putaran').classList.remove('hidden');
+    }
+
+    async function simpanPutaranBaru() {
+      const putaran_ke = parseInt(document.getElementById('input-putaran-ke').value, 10);
+      const tanggal_kocok = document.getElementById('input-tanggal').value;
+      const nominal_iuran = parseInt(document.getElementById('input-nominal').value, 10);
+
+      if (!tanggal_kocok) return alert('Tanggal kocok wajib diisi!');
+      if (!nominal_iuran || nominal_iuran <= 0) return alert('Nominal iuran harus lebih dari 0!');
+
+      const { error } = await db.from('periods').insert([{ putaran_ke, tanggal_kocok, nominal_iuran }]);
+      if (error) return alert('Gagal membuat putaran: ' + error.message);
+
+      document.getElementById('modal-putaran').classList.add('hidden');
+      await loadData();
+    }
+
+    async function resetSemuaPutaran() {
+      if (!currentUser) return;
+
+      const yakin = confirm(
+        'Yakin ingin menghapus SEMUA putaran dan kembali ke awal?\nSemua riwayat putaran, pemenang, dan status bayar putaran akan dihapus.'
+      );
+      if (!yakin) return;
+
+      const { error: errPay } = await db.from('payments').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (errPay) {
+        const { error: errPayFallback } = await db.from('payments').delete().not('id', 'is', null);
+        if (errPayFallback) return alert('Gagal menghapus data pembayaran putaran: ' + errPayFallback.message);
       }
 
-      async function loginAdmin() {
-        const rawUser = document.getElementById('login-email').value;
-        const email = resolveAdminLoginEmail(rawUser);
-        const password = document.getElementById('login-password').value;
-
-        if (!email) return alert('Masukkan username atau email admin terlebih dahulu!');
-        if (!password) return alert('Masukkan password terlebih dahulu!');
-
-        const { data, error } = await db.auth.signInWithPassword({ email, password });
-        if (error) return alert('Login gagal: ' + error.message);
-        toggleLoginModal();
-        updateUIAuth(data.user);
+      const { error: errPeriods } = await db.from('periods').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+      if (errPeriods) {
+        const { error: errPeriodsFallback } = await db.from('periods').delete().not('id', 'is', null);
+        if (errPeriodsFallback) return alert('Gagal menghapus semua putaran: ' + errPeriodsFallback.message);
       }
 
-      async function logoutAdmin() {
-        await db.auth.signOut();
-        updateUIAuth(null);
-      }
+      document.getElementById('box-pemenang')?.classList.add('hidden');
+      currentWheelAngle = 0;
+      await loadData();
+      alert('Semua putaran berhasil dihapus. Silakan klik Putaran Baru untuk memulai dari Putaran Ke-1.');
+    }
 
-      async function tambahAnggotaPrompt() {
-        const namaInput = prompt('Masukkan Nama Anggota Keluarga:');
-        if (!namaInput || !namaInput.trim()) return;
-        const nama = namaInput.trim();
-        const hpInput = prompt('Masukkan No WA (awal 62, contoh: 628123456789) - Opsional:');
-        const no_hp = hpInput ? hpInput.replace(/\D/g, '') : null;
+    async function toggleBayar(memberId, statusSekarang) {
+      if (!activePeriod) return;
+      const existing = currentPayments.find(p => p.member_id === memberId);
+      const nextStatus = !statusSekarang;
 
-        const { error } = await db.from('members').insert([{ nama, no_hp: no_hp || null }]);
-        if (error) return alert('Gagal menambah anggota: ' + error.message);
-        await loadData();
-      }
-
-      async function hapusAnggota(memberId, nama) {
-        if (!confirm(`Yakin ingin menghapus anggota "${nama}"?`)) return;
-        const { error } = await db.from('members').delete().eq('id', memberId);
-        if (error) return alert('Gagal menghapus anggota: ' + error.message);
-        await loadData();
-      }
-
-      function bukaModalPutaran() {
-        const nextKe = activePeriod ? activePeriod.putaran_ke + 1 : 1;
-        document.getElementById('input-putaran-ke').value = nextKe;
-        if (!document.getElementById('input-tanggal').value) {
-          document.getElementById('input-tanggal').value = new Date().toISOString().split('T')[0];
-        }
-        document.getElementById('modal-putaran').classList.remove('hidden');
-      }
-
-      async function simpanPutaranBaru() {
-        const putaran_ke = parseInt(document.getElementById('input-putaran-ke').value, 10);
-        const tanggal_kocok = document.getElementById('input-tanggal').value;
-        const nominal_iuran = parseInt(document.getElementById('input-nominal').value, 10);
-
-        if (!tanggal_kocok) return alert('Tanggal kocok wajib diisi!');
-        if (!nominal_iuran || nominal_iuran <= 0) return alert('Nominal iuran harus lebih dari 0!');
-
-        const { error } = await db.from('periods').insert([{ putaran_ke, tanggal_kocok, nominal_iuran }]);
-        if (error) return alert('Gagal membuat putaran: ' + error.message);
-
-        document.getElementById('modal-putaran').classList.add('hidden');
-        await loadData();
-      }
-
-      async function toggleBayar(memberId, statusSekarang) {
-        if (!activePeriod) return;
-        const existing = currentPayments.find(p => p.member_id === memberId);
-        const nextStatus = !statusSekarang;
-
-        if (existing) {
-          const { error } = await db.from('payments').update({ status_bayar: nextStatus }).eq('id', existing.id);
-          if (error) return alert('Gagal mengubah status: ' + error.message);
-        } else {
-          const { error } = await db.from('payments').insert([{
-            period_id: activePeriod.id,
-            member_id: memberId,
-            status_bayar: nextStatus
-          }]);
-          if (error) return alert('Gagal menyimpan status: ' + error.message);
-        }
-        await loadData();
-      }
-
-      function drawWheel(candidates, angle, highlightIdx) {
-        const canvas = document.getElementById('wheel-canvas');
-        if (!canvas || !candidates || candidates.length === 0) return;
-        const ctx = canvas.getContext('2d');
-        const cx = canvas.width / 2;
-        const cy = canvas.height / 2;
-        const r = Math.min(cx, cy) - 8;
-        const step = (Math.PI * 2) / candidates.length;
-        const palette = ['#0ea5e9', '#10b981', '#f59e0b', '#6366f1', '#ec4899', '#14b8a6'];
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        candidates.forEach((c, idx) => {
-          const start = angle + idx * step;
-          const end = start + step;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.arc(cx, cy, r, start, end);
-          ctx.closePath();
-          ctx.fillStyle = idx === highlightIdx ? '#fde047' : palette[idx % palette.length];
-          ctx.fill();
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(start + step / 2);
-          ctx.fillStyle = idx === highlightIdx ? '#0f172a' : '#ffffff';
-          ctx.font = 'bold 12px Inter, sans-serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(String(c.nama).slice(0, 14), r - 12, 4);
-          ctx.restore();
-        });
-      }
-
-      function getAnglePointingIndexToRight(index, total) {
-        const step = (Math.PI * 2) / total;
-        return -(index * step + step / 2);
-      }
-
-      function getPointerCandidateIndex(angle, total) {
-        const twoPi = Math.PI * 2;
-        const step = twoPi / total;
-        const normalized = (((-angle) % twoPi) + twoPi) % twoPi;
-        return Math.floor(normalized / step) % total;
-      }
-
-      function setSpinButtonState(spinning) {
-        const btn = document.getElementById('btn-kocok-arisan');
-        const icon = document.getElementById('icon-kocok-btn');
-        const text = document.getElementById('text-kocok-btn');
-        if (!btn || !icon || !text) return;
-
-        btn.disabled = spinning;
-        if (spinning) {
-          icon.className = 'inline-block animate-spin';
-          icon.innerText = '🎡';
-          text.innerText = 'Roda Berputar...';
-        } else {
-          icon.className = '';
-          icon.innerText = '🎲';
-          text.innerText = 'Kocok Sekarang';
-        }
-      }
-
-      function animateWheelToWinner(candidates, winnerIndex, onComplete) {
-        const twoPi = Math.PI * 2;
-        const baseTarget = getAnglePointingIndexToRight(winnerIndex, candidates.length);
-        const extraSpins = 6 * twoPi;
-        const startAngle = currentWheelAngle;
-        const normalizedStart = ((startAngle % twoPi) + twoPi) % twoPi;
-        let delta = baseTarget - normalizedStart;
-        if (delta < 0) delta += twoPi;
-        const totalDelta = extraSpins + delta;
-
-        const duration = 4200;
-        const startTime = performance.now();
-        let lastSectorIdx = -1;
-        const pointerEl = document.getElementById('wheel-pointer');
-        const namaEl = document.getElementById('nama-pemenang');
-
-        function frame(now) {
-          const elapsed = now - startTime;
-          const t = Math.min(elapsed / duration, 1);
-          const eased = 1 - Math.pow(1 - t, 3);
-          const angleNow = startAngle + totalDelta * eased;
-          currentWheelAngle = angleNow;
-
-          const currentIdx = getPointerCandidateIndex(angleNow, candidates.length);
-          if (currentIdx !== -1 && candidates[currentIdx]) {
-            namaEl.innerText = candidates[currentIdx].nama;
-            if (currentIdx !== lastSectorIdx && pointerEl) {
-              lastSectorIdx = currentIdx;
-              pointerEl.style.transform = 'translateY(-50%) rotate(-18deg)';
-              setTimeout(() => {
-                if (pointerEl) pointerEl.style.transform = 'translateY(-50%) rotate(0deg)';
-              }, 60);
-            }
-          }
-
-          drawWheel(candidates, angleNow, t >= 1 ? winnerIndex : currentIdx);
-          if (t < 1) {
-            requestAnimationFrame(frame);
-          } else {
-            currentWheelAngle = baseTarget;
-            drawWheel(candidates, baseTarget, winnerIndex);
-            namaEl.innerText = candidates[winnerIndex].nama;
-            onComplete(candidates[winnerIndex]);
-          }
-        }
-
-        requestAnimationFrame(frame);
-      }
-
-      async function kocokArisan() {
-        if (isSpinning) return;
-        if (!activePeriod) return alert('Buat putaran baru dulu!');
-        if (activePeriod.pemenang_id) {
-          if (!confirm('Putaran ini sudah ada pemenangnya. Yakin mau kocok ulang?')) return;
-        }
-
-        const kandidat = allMembers.filter(m => !pastWinnersIds.includes(m.id) || m.id === activePeriod.pemenang_id);
-        if (kandidat.length === 0) return alert('Semua anggota sudah pernah menang!');
-
-        const winnerIndex = Math.floor(Math.random() * kandidat.length);
-        isSpinning = true;
-        setSpinButtonState(true);
-
-        const boxPemenang = document.getElementById('box-pemenang');
-        const labelPemenang = document.getElementById('label-pemenang');
-        const subtextPemenang = document.getElementById('subtext-pemenang');
-
-        boxPemenang.classList.remove('hidden', 'winner-highlight');
-        boxPemenang.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        subtextPemenang.classList.remove('hidden');
-        labelPemenang.innerText = '🎯 Roda Undian Sedang Berputar';
-        drawWheel(kandidat, currentWheelAngle, -1);
-
-        animateWheelToWinner(kandidat, winnerIndex, async (pemenangSah) => {
-          subtextPemenang.classList.add('hidden');
-          labelPemenang.innerText = '🏆 Pemenang Putaran Ini';
-          boxPemenang.classList.add('winner-highlight');
-
-          const { error } = await db.from('periods')
-            .update({ pemenang_id: pemenangSah.id, status: 'selesai' })
-            .eq('id', activePeriod.id);
-
-          isSpinning = false;
-          setSpinButtonState(false);
-
-          if (error) return alert('Gagal menyimpan pemenang: ' + error.message);
-          await loadData();
-        });
-      }
-
-      function bukaModalKas() {
-        document.getElementById('kas-input-tanggal').value = new Date().toISOString().split('T')[0];
-        document.getElementById('kas-input-jenis').value = 'masuk';
-        document.getElementById('kas-input-keterangan').value = '';
-        document.getElementById('kas-input-nominal').value = '';
-        document.getElementById('modal-kas').classList.remove('hidden');
-      }
-
-      async function simpanTransaksiKas() {
-        const tanggal = document.getElementById('kas-input-tanggal').value;
-        const jenis = document.getElementById('kas-input-jenis').value;
-        const keterangan = document.getElementById('kas-input-keterangan').value.trim();
-        const nominal = parseInt(document.getElementById('kas-input-nominal').value, 10);
-
-        if (!tanggal) return alert('Tanggal wajib diisi!');
-        if (!keterangan) return alert('Keterangan wajib diisi!');
-        if (!nominal || nominal <= 0) return alert('Nominal harus lebih dari 0!');
-
-        const { error } = await db.from('cash_transactions').insert([{ tanggal, jenis, keterangan, nominal }]);
-        if (error) return alert('Gagal menyimpan transaksi kas: ' + error.message);
-
-        document.getElementById('modal-kas').classList.add('hidden');
-        await loadKasDanKonsumsi();
-      }
-
-      async function hapusTransaksiKas(kasId) {
-        if (!confirm('Yakin ingin menghapus transaksi kas ini?')) return;
-        const { error } = await db.from('cash_transactions').delete().eq('id', kasId);
-        if (error) return alert('Gagal menghapus transaksi kas: ' + error.message);
-        await loadKasDanKonsumsi();
-      }
-
-      function bukaModalKonsumsi() {
-        document.getElementById('konsumsi-input-tanggal').value = new Date().toISOString().split('T')[0];
-        document.getElementById('konsumsi-input-item').value = '';
-        document.getElementById('konsumsi-input-jumlah').value = '1 paket';
-        document.getElementById('konsumsi-input-biaya').value = '';
-        document.getElementById('modal-konsumsi').classList.remove('hidden');
-      }
-
-      async function simpanKonsumsi() {
-        const tanggal = document.getElementById('konsumsi-input-tanggal').value;
-        const item_konsumsi = document.getElementById('konsumsi-input-item').value.trim();
-        const jumlah = document.getElementById('konsumsi-input-jumlah').value.trim() || '1 paket';
-        const biaya = parseInt(document.getElementById('konsumsi-input-biaya').value, 10);
-
-        if (!tanggal) return alert('Tanggal wajib diisi!');
-        if (!item_konsumsi) return alert('Item konsumsi wajib diisi!');
-        if (Number.isNaN(biaya) || biaya < 0) return alert('Biaya konsumsi tidak valid!');
-
-        const { error } = await db.from('consumptions').insert([{
-          period_id: activePeriod ? activePeriod.id : null,
-          tanggal,
-          item_konsumsi,
-          jumlah,
-          biaya
+      if (existing) {
+        const { error } = await db.from('payments').update({ status_bayar: nextStatus }).eq('id', existing.id);
+        if (error) return alert('Gagal mengubah status: ' + error.message);
+      } else {
+        const { error } = await db.from('payments').insert([{
+          period_id: activePeriod.id,
+          member_id: memberId,
+          status_bayar: nextStatus
         }]);
+        if (error) return alert('Gagal menyimpan status: ' + error.message);
+      }
+      await loadData();
+    }
 
-        if (error) return alert('Gagal menyimpan konsumsi: ' + error.message);
-        document.getElementById('modal-konsumsi').classList.add('hidden');
-        await loadKasDanKonsumsi();
+    function drawWheel(candidates, angle, highlightIdx) {
+      const canvas = document.getElementById('wheel-canvas');
+      if (!canvas || !candidates || candidates.length === 0) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = Math.min(cx, cy) - 8;
+      const step = (Math.PI * 2) / candidates.length;
+      const palette = ['#0ea5e9', '#10b981', '#f59e0b', '#6366f1', '#ec4899', '#14b8a6'];
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      candidates.forEach((c, idx) => {
+        const start = angle + idx * step;
+        const end = start + step;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = idx === highlightIdx ? '#fde047' : palette[idx % palette.length];
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + step / 2);
+        ctx.fillStyle = idx === highlightIdx ? '#0f172a' : '#ffffff';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(String(c.nama).slice(0, 14), r - 12, 4);
+        ctx.restore();
+      });
+    }
+
+    function getAnglePointingIndexToRight(index, total) {
+      const step = (Math.PI * 2) / total;
+      return -(index * step + step / 2);
+    }
+
+    function getPointerCandidateIndex(angle, total) {
+      const twoPi = Math.PI * 2;
+      const step = twoPi / total;
+      const normalized = (((-angle) % twoPi) + twoPi) % twoPi;
+      return Math.floor(normalized / step) % total;
+    }
+
+    function setSpinButtonState(spinning) {
+      const btn = document.getElementById('btn-kocok-arisan');
+      const icon = document.getElementById('icon-kocok-btn');
+      const text = document.getElementById('text-kocok-btn');
+      if (!btn || !icon || !text) return;
+
+      btn.disabled = spinning;
+      if (spinning) {
+        icon.className = 'inline-block animate-spin';
+        icon.innerText = '🎡';
+        text.innerText = 'Roda Berputar...';
+      } else {
+        icon.className = '';
+        icon.innerText = '🎲';
+        text.innerText = 'Kocok Sekarang';
+      }
+    }
+
+    function animateWheelToWinner(candidates, winnerIndex, onComplete) {
+      const twoPi = Math.PI * 2;
+      const baseTarget = getAnglePointingIndexToRight(winnerIndex, candidates.length);
+      const extraSpins = 6 * twoPi;
+      const startAngle = currentWheelAngle;
+      const normalizedStart = ((startAngle % twoPi) + twoPi) % twoPi;
+      let delta = baseTarget - normalizedStart;
+      if (delta < 0) delta += twoPi;
+      const totalDelta = extraSpins + delta;
+
+      const duration = 4200;
+      const startTime = performance.now();
+      let lastSectorIdx = -1;
+      const pointerEl = document.getElementById('wheel-pointer');
+      const namaEl = document.getElementById('nama-pemenang');
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const angleNow = startAngle + totalDelta * eased;
+        currentWheelAngle = angleNow;
+
+        const currentIdx = getPointerCandidateIndex(angleNow, candidates.length);
+        if (currentIdx !== -1 && candidates[currentIdx]) {
+          namaEl.innerText = candidates[currentIdx].nama;
+          if (currentIdx !== lastSectorIdx && pointerEl) {
+            lastSectorIdx = currentIdx;
+            pointerEl.style.transform = 'translateY(-50%) rotate(-18deg)';
+            setTimeout(() => {
+              if (pointerEl) pointerEl.style.transform = 'translateY(-50%) rotate(0deg)';
+            }, 60);
+          }
+        }
+
+        drawWheel(candidates, angleNow, t >= 1 ? winnerIndex : currentIdx);
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          currentWheelAngle = baseTarget;
+          drawWheel(candidates, baseTarget, winnerIndex);
+          namaEl.innerText = candidates[winnerIndex].nama;
+          onComplete(candidates[winnerIndex]);
+        }
       }
 
-      async function hapusKonsumsi(konsumsiId) {
-        if (!confirm('Yakin ingin menghapus item konsumsi ini?')) return;
-        const { error } = await db.from('consumptions').delete().eq('id', konsumsiId);
-        if (error) return alert('Gagal menghapus konsumsi: ' + error.message);
-        await loadKasDanKonsumsi();
+      requestAnimationFrame(frame);
+    }
+
+    async function kocokArisan() {
+      if (isSpinning) return;
+      if (!activePeriod) return alert('Buat putaran baru dulu!');
+      if (activePeriod.pemenang_id) {
+        if (!confirm('Putaran ini sudah ada pemenangnya. Yakin mau kocok ulang?')) return;
       }
 
-      async function init() {
-        const { data: sessionData } = await db.auth.getSession();
-        updateUIAuth(sessionData?.session?.user || null);
+      const kandidat = allMembers.filter(m => !pastWinnersIds.includes(m.id) || m.id === activePeriod.pemenang_id);
+      if (kandidat.length === 0) return alert('Semua anggota sudah pernah menang!');
+
+      const winnerIndex = Math.floor(Math.random() * kandidat.length);
+      isSpinning = true;
+      setSpinButtonState(true);
+
+      const boxPemenang = document.getElementById('box-pemenang');
+      const labelPemenang = document.getElementById('label-pemenang');
+      const subtextPemenang = document.getElementById('subtext-pemenang');
+
+      boxPemenang.classList.remove('hidden', 'winner-highlight');
+      boxPemenang.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      subtextPemenang.classList.remove('hidden');
+      labelPemenang.innerText = '🎯 Roda Undian Sedang Berputar';
+      drawWheel(kandidat, currentWheelAngle, -1);
+
+      animateWheelToWinner(kandidat, winnerIndex, async (pemenangSah) => {
+        subtextPemenang.classList.add('hidden');
+        labelPemenang.innerText = '🏆 Pemenang Putaran Ini';
+        boxPemenang.classList.add('winner-highlight');
+
+        const { error } = await db.from('periods')
+          .update({ pemenang_id: pemenangSah.id, status: 'selesai' })
+          .eq('id', activePeriod.id);
+
+        isSpinning = false;
+        setSpinButtonState(false);
+
+        if (error) return alert('Gagal menyimpan pemenang: ' + error.message);
         await loadData();
-      }
+      });
+    }
 
-      init();
-    </script>
-  </body>
-  </html>
+    function bukaModalKas() {
+      document.getElementById('kas-input-tanggal').value = new Date().toISOString().split('T')[0];
+      document.getElementById('kas-input-jenis').value = 'masuk';
+      document.getElementById('kas-input-keterangan').value = '';
+      document.getElementById('kas-input-nominal').value = '';
+      document.getElementById('modal-kas').classList.remove('hidden');
+    }
+
+    async function simpanTransaksiKas() {
+      const tanggal = document.getElementById('kas-input-tanggal').value;
+      const jenis = document.getElementById('kas-input-jenis').value;
+      const keterangan = document.getElementById('kas-input-keterangan').value.trim();
+      const nominal = parseInt(document.getElementById('kas-input-nominal').value, 10);
+
+      if (!tanggal) return alert('Tanggal wajib diisi!');
+      if (!keterangan) return alert('Keterangan wajib diisi!');
+      if (!nominal || nominal <= 0) return alert('Nominal harus lebih dari 0!');
+
+      const { error } = await db.from('cash_transactions').insert([{ tanggal, jenis, keterangan, nominal }]);
+      if (error) return alert('Gagal menyimpan transaksi kas: ' + error.message);
+
+      document.getElementById('modal-kas').classList.add('hidden');
+      await loadKasDanKonsumsi();
+    }
+
+    async function hapusTransaksiKas(kasId) {
+      if (!confirm('Yakin ingin menghapus transaksi kas ini?')) return;
+      const { error } = await db.from('cash_transactions').delete().eq('id', kasId);
+      if (error) return alert('Gagal menghapus transaksi kas: ' + error.message);
+      selectedCashIds.delete(String(kasId));
+      await loadKasDanKonsumsi();
+    }
+
+    function bukaModalKonsumsi() {
+      document.getElementById('konsumsi-input-tanggal').value = new Date().toISOString().split('T')[0];
+      document.getElementById('konsumsi-input-item').value = '';
+      document.getElementById('konsumsi-input-jumlah').value = '1 paket';
+      document.getElementById('konsumsi-input-biaya').value = '';
+      document.getElementById('modal-konsumsi').classList.remove('hidden');
+    }
+
+    async function simpanKonsumsi() {
+      const tanggal = document.getElementById('konsumsi-input-tanggal').value;
+      const item_konsumsi = document.getElementById('konsumsi-input-item').value.trim();
+      const jumlah = document.getElementById('konsumsi-input-jumlah').value.trim() || '1 paket';
+      const biaya = parseInt(document.getElementById('konsumsi-input-biaya').value, 10);
+
+      if (!tanggal) return alert('Tanggal wajib diisi!');
+      if (!item_konsumsi) return alert('Item konsumsi wajib diisi!');
+      if (Number.isNaN(biaya) || biaya < 0) return alert('Biaya konsumsi tidak valid!');
+
+      const { error } = await db.from('consumptions').insert([{
+        period_id: activePeriod ? activePeriod.id : null,
+        tanggal,
+        item_konsumsi,
+        jumlah,
+        biaya
+      }]);
+
+      if (error) return alert('Gagal menyimpan konsumsi: ' + error.message);
+      document.getElementById('modal-konsumsi').classList.add('hidden');
+      await loadKasDanKonsumsi();
+    }
+
+    async function hapusKonsumsi(konsumsiId) {
+      if (!confirm('Yakin ingin menghapus item konsumsi ini?')) return;
+      const { error } = await db.from('consumptions').delete().eq('id', konsumsiId);
+      if (error) return alert('Gagal menghapus konsumsi: ' + error.message);
+      await loadKasDanKonsumsi();
+    }
+
+    async function init() {
+      const { data: sessionData } = await db.auth.getSession();
+      updateUIAuth(sessionData?.session?.user || null);
+      await loadData();
+    }
+
+    init();
+  </script>
+</body>
+</html>
