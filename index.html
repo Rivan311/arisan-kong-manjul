@@ -1269,6 +1269,47 @@
       }).join('');
     }
 
+    function renderLastWinnerWheel() {
+      const boxPemenang = document.getElementById('box-pemenang');
+      const labelPemenang = document.getElementById('label-pemenang');
+      const subtextPemenang = document.getElementById('subtext-pemenang');
+      const namaEl = document.getElementById('nama-pemenang');
+      if (!boxPemenang || !namaEl) return;
+
+      if (isSpinning) return;
+
+      if (!activePeriod || !activePeriod.pemenang_id) {
+        boxPemenang.classList.add('hidden');
+        boxPemenang.classList.remove('winner-highlight');
+        return;
+      }
+
+      const winnerMember = allMembers.find(m => m.id === activePeriod.pemenang_id);
+      if (!winnerMember) {
+        boxPemenang.classList.add('hidden');
+        return;
+      }
+
+      const priorWinners = allPeriods
+        .filter(p => p.id !== activePeriod.id && p.pemenang_id)
+        .map(p => p.pemenang_id);
+
+      let candidates = allMembers.filter(m => !priorWinners.includes(m.id) || m.id === winnerMember.id);
+      if (candidates.length === 0) candidates = [winnerMember];
+
+      const winnerIdx = Math.max(candidates.findIndex(m => m.id === winnerMember.id), 0);
+      const targetAngle = getAnglePointingIndexToRight(winnerIdx, candidates.length);
+      currentWheelAngle = targetAngle;
+
+      boxPemenang.classList.remove('hidden');
+      boxPemenang.classList.add('winner-highlight');
+      if (subtextPemenang) subtextPemenang.classList.add('hidden');
+      if (labelPemenang) labelPemenang.innerText = '🏆 PEMENANG PUTARAN INI';
+      namaEl.innerText = winnerMember.nama;
+
+      drawWheel(candidates, targetAngle, winnerIdx);
+    }
+
     function renderRingkasan() {
       const totalAnggota = allMembers.length;
       const lunasCount = currentPayments.filter(p => p.status_bayar).length;
@@ -1314,6 +1355,8 @@
           `;
         }).join('');
       }
+
+      renderLastWinnerWheel();
     }
 
     async function loadKasDanKonsumsi() {
@@ -1707,4 +1750,4 @@
     init();
   </script>
 </body>
-</html>
+</html> 
