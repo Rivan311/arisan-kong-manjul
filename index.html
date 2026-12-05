@@ -395,12 +395,12 @@
                 <label for="kas-filter-tahun" class="text-xs font-bold text-slate-600">Tahun:</label>
                 <select
                   id="kas-filter-tahun"
-                  onchange="renderMonitoringKasBulanan()"
+                  onchange="handleKasYearChange(this.value)"
                   class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-800 bg-white cursor-pointer"
                 >
-                  <option value="2026" selected>2026</option>
-                  <option value="2025">2025</option>
                   <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
                 </select>
               </div>
             </div>
@@ -561,7 +561,7 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan</label>
-          <input id="kas-input-keterangan" type="text" placeholder="Contoh: Kas Nov 2026 - Budi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <input id="kas-input-keterangan" type="text" placeholder="Contoh: Kas Nov 2027 - Budi" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Nominal (Rp)</label>
@@ -616,6 +616,8 @@
       'rivan123': 'rivanmaulana2625@gmail.com'
     };
 
+    const KAS_YEAR_STORAGE_KEY = 'kongmanjul_kas_filter_tahun';
+
     const BULAN_LIST = [
       { key: '01', label: 'Jan', aliases: ['jan', 'januari'] },
       { key: '02', label: 'Feb', aliases: ['feb', 'februari'] },
@@ -643,6 +645,47 @@
     let currentWheelAngle = 0;
     let isSpinning = false;
     let isBulkKasUpdating = false;
+
+    function getSavedKasYear() {
+      try {
+        return localStorage.getItem(KAS_YEAR_STORAGE_KEY);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveKasYear(tahun) {
+      try {
+        if (tahun) {
+          localStorage.setItem(KAS_YEAR_STORAGE_KEY, String(tahun));
+        }
+      } catch (_) {}
+    }
+
+    function restoreKasYearFilter() {
+      const tahunSelect = document.getElementById('kas-filter-tahun');
+      if (!tahunSelect) return '2027';
+
+      const savedYear = getSavedKasYear();
+      if (savedYear) {
+        if (![...tahunSelect.options].some(opt => opt.value === savedYear)) {
+          const opt = document.createElement('option');
+          opt.value = savedYear;
+          opt.textContent = savedYear;
+          tahunSelect.appendChild(opt);
+        }
+        tahunSelect.value = savedYear;
+      } else if (!tahunSelect.value) {
+        tahunSelect.value = '2027';
+      }
+
+      return tahunSelect.value;
+    }
+
+    function handleKasYearChange(tahun) {
+      saveKasYear(tahun);
+      renderMonitoringKasBulanan();
+    }
 
     function escapeHtml(str) {
       return String(str ?? '')
@@ -972,7 +1015,7 @@
     async function handleChecklistBulanAll(bulanKey, bulanLabel, checked) {
       if (!currentUser || isBulkKasUpdating) return;
       const tahunSelect = document.getElementById('kas-filter-tahun');
-      const tahun = tahunSelect ? tahunSelect.value : '2026';
+      const tahun = tahunSelect ? tahunSelect.value : restoreKasYearFilter();
 
       if (!checked) {
         renderMonitoringKasBulanan();
@@ -1030,7 +1073,7 @@
     async function handleChecklistBarisAll(memberId, memberNama, checked) {
       if (!currentUser || isBulkKasUpdating) return;
       const tahunSelect = document.getElementById('kas-filter-tahun');
-      const tahun = tahunSelect ? tahunSelect.value : '2026';
+      const tahun = tahunSelect ? tahunSelect.value : restoreKasYearFilter();
 
       if (!checked) {
         renderMonitoringKasBulanan();
@@ -1085,7 +1128,11 @@
       const tahunSelect = document.getElementById('kas-filter-tahun');
       if (!theadRow || !tbody) return;
 
-      const tahun = tahunSelect ? tahunSelect.value : '2026';
+      const tahun = restoreKasYearFilter();
+      if (tahunSelect && tahunSelect.value !== tahun) {
+        tahunSelect.value = tahun;
+      }
+
       const isAdmin = Boolean(currentUser);
       const hasMembers = Array.isArray(allMembers) && allMembers.length > 0;
 
@@ -1093,14 +1140,14 @@
         const semuaLunasBulanIni = hasMembers && allMembers.every(m => sudahBayarKasBulan(m.nama, tahun, b.key));
         const checklistAllHtml = isAdmin
           ? `<label class="mt-1 inline-flex items-center justify-center gap-1 text-[10px] font-bold text-emerald-700 cursor-pointer select-none" title="Centang untuk Lunas semua anggota di bulan ${b.label} ${tahun}">
-               <input
-                 type="checkbox"
-                 ${semuaLunasBulanIni ? 'checked' : ''}
-                 onchange="handleChecklistBulanAll('${b.key}', '${b.label}', this.checked)"
-                 class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
-               >
-               <span>ALL</span>
-             </label>`
+              <input
+                type="checkbox"
+                ${semuaLunasBulanIni ? 'checked' : ''}
+                onchange="handleChecklistBulanAll('${b.key}', '${b.label}', this.checked)"
+                class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+              >
+              <span>ALL</span>
+            </label>`
           : '';
 
         return `
@@ -1165,12 +1212,12 @@
 
         const rowChecklistHtml = isAdmin
           ? `<input
-               type="checkbox"
-               ${semuaLunasTahunIni ? 'checked' : ''}
-               onchange="handleChecklistBarisAll('${member.id}', '${safeName}', this.checked)"
-               title="Centang ALL untuk Lunas semua bulan ${tahun} milik ${safeName}"
-               class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0"
-             >`
+              type="checkbox"
+              ${semuaLunasTahunIni ? 'checked' : ''}
+              onchange="handleChecklistBarisAll('${member.id}', '${safeName}', this.checked)"
+              title="Centang ALL untuk Lunas semua bulan ${tahun} milik ${safeName}"
+              class="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0"
+            >`
           : '';
 
         return `
@@ -1208,13 +1255,13 @@
 
         const selectCell = isAdmin
           ? `<td class="py-3 px-3 sm:px-4 whitespace-nowrap">
-               <input
-                 type="checkbox"
-                 ${isSelected ? 'checked' : ''}
-                 onchange="toggleSelectKas('${escapeHtml(rowIdStr).replace(/'/g, "\\'")}', this.checked)"
-                 class="w-3.5 h-3.5 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer"
-               >
-             </td>`
+              <input
+                type="checkbox"
+                ${isSelected ? 'checked' : ''}
+                onchange="toggleSelectKas('${escapeHtml(rowIdStr).replace(/'/g, "\\'")}', this.checked)"
+                class="w-3.5 h-3.5 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer"
+              >
+            </td>`
           : '';
 
         const badgeJenis = isMasuk
@@ -1223,8 +1270,8 @@
 
         const aksiCell = isAdmin
           ? `<td class="py-3 px-4 sm:px-6 text-right">
-               <button onclick="hapusTransaksiKas('${row.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">🗑️</button>
-             </td>`
+              <button onclick="hapusTransaksiKas('${row.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">🗑️</button>
+            </td>`
           : '';
 
         return `
@@ -1253,8 +1300,8 @@
       tbody.innerHTML = allConsumptions.map(item => {
         const aksiCell = isAdmin
           ? `<td class="py-3 px-4 sm:px-6 text-right">
-               <button onclick="hapusKonsumsi('${item.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">🗑️</button>
-             </td>`
+              <button onclick="hapusKonsumsi('${item.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">🗑️</button>
+            </td>`
           : '';
 
         return `
@@ -1360,6 +1407,7 @@
     }
 
     async function loadKasDanKonsumsi() {
+      restoreKasYearFilter();
       const [cashRes, consRes] = await Promise.all([
         db.from('cash_transactions').select('*').order('tanggal', { ascending: false }),
         db.from('consumptions').select('*').order('tanggal', { ascending: false })
@@ -1371,6 +1419,7 @@
     }
 
     async function loadData() {
+      restoreKasYearFilter();
       const [membersRes, periodsRes] = await Promise.all([
         db.from('members').select('*').order('nama', { ascending: true }),
         db.from('periods').select('*').order('putaran_ke', { ascending: false })
@@ -1425,6 +1474,8 @@
     async function logoutAdmin() {
       await db.auth.signOut();
       updateUIAuth(null);
+      restoreKasYearFilter();
+      renderMonitoringKasBulanan();
     }
 
     async function tambahAnggotaPrompt() {
@@ -1742,6 +1793,7 @@
     }
 
     async function init() {
+      restoreKasYearFilter();
       const { data: sessionData } = await db.auth.getSession();
       updateUIAuth(sessionData?.session?.user || null);
       await loadData();
@@ -1750,4 +1802,4 @@
     init();
   </script>
 </body>
-</html> 
+</html>
